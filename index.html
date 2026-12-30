@@ -2,4443 +2,498 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saqin Noor — DHK</title>
-    <meta name="description" content="Saqin Noor — student, developer, leader, and achiever based in Dhaka. Portfolio showcasing projects, achievements, and leadership at Ideal School & College.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-    <link rel="apple-touch-icon" href="/favicon-192x192.png" />
-    <meta name="theme-color" content="#050505" />
-
-    <meta name="google-site-verification" content="VEOTwGvGFME2WQSmHp9SEV4SwZ4dd1r0f2nV0Z6xm88" />
-    <meta name="google-site-verification" content="OueL68kQ1eHoOMkwGgLY-b-a1Azf7aCWOesiWeicNSw" />
-    <link rel="canonical" href="https://saqin.is-a.dev/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="en_GB">
-    <meta property="og:url" content="https://saqin.is-a.dev/">
-    <meta property="og:title" content="Saqin Noor — DHK">
-    <meta property="og:description" content="Saqin Noor — student, developer, leader, and achiever based in Dhaka. Portfolio showcasing projects, achievements, and leadership at Ideal School & College.">
-    <meta property="og:image" content="https://saqin.is-a.dev/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Saqin Noor">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Saqin Noor — DHK">
-    <meta name="twitter:description" content="Saqin Noor — student, developer, leader, and achiever based in Dhaka. Portfolio showcasing projects, achievements, and leadership at Ideal School & College.">
-    <meta name="twitter:image" content="https://saqin.is-a.dev/og-image.png">
-
-    <!-- SECTION: FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #050505;
-            --surface: #0a0a0a;
-            --text: #E6E6E6;
-            --text-dim: #525252;
-            --accent: #CCFF00;
-            --line: rgba(255, 255, 255, 0.15);
-
-            --pad-x: 4vw;
-            --pad-y: 96px;
-            --sidebar-width: 28%;
-            --nav-height: 64px;
-
-            --font-display: 'Syne', sans-serif;
-            --font-body: 'Space Grotesk', sans-serif;
-
-            --ease-lux: cubic-bezier(0.65, 0, 0.35, 1);
-            --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html.lenis {
-            height: auto;
-        }
-
-        .lenis.lenis-smooth {
-            scroll-behavior: auto;
-        }
-
-        .lenis.lenis-smooth [data-lenis-prevent] {
-            overscroll-behavior: contain;
-        }
-
-        .lenis.lenis-stopped {
-            overflow: hidden;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--font-body);
-            overflow-x: hidden;
-            width: 100%;
-            cursor: none;
-        }
-
-        .acid-loader {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background-color: var(--accent);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            perspective: 1000px;
-            will-change: transform;
-        }
-
-        .loader-grid {
-            position: absolute;
-            inset: -50%;
-            pointer-events: none;
-            width: 200%;
-            height: 200%;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-            background-size: 48px 48px;
-            transform-origin: center;
-            transform: rotateX(60deg) translateY(-20%);
-            will-change: transform;
-        }
-
-        .loader-scan {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 100%;
-            background: linear-gradient(to bottom, transparent, #000, transparent);
-            opacity: 0.1;
-            animation: scan 3s linear infinite;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        @keyframes scan {
-            0% {
-                transform: translateY(-100%);
-            }
-
-            100% {
-                transform: translateY(100%);
-            }
-        }
-
-        .loader-content {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            mix-blend-mode: normal;
-            will-change: opacity, filter, transform;
-        }
-
-        .loader-counter {
-            font-family: 'Space Grotesk', monospace;
-            font-size: clamp(3.2rem, 12vw, 12rem);
-            font-weight: 700;
-            color: #000000;
-            line-height: 0.8;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -4px;
-        }
-
-        .loader-status {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.64rem;
-            letter-spacing: 1.6px;
-            color: rgba(0, 0, 0, 0.6);
-            margin-top: 0.8rem;
-            text-transform: uppercase;
-        }
-
-        .loader-line {
-            width: 0%;
-            height: 3.2px;
-            background: #000000;
-            margin-top: 1.6rem;
-            box-shadow: 0 0 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .noise {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9000;
-            opacity: 0.05;
-            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-
-        .cursor {
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 99999;
-            mix-blend-mode: difference;
-            transition: width 0.3s, height 0.3s;
-            transform: translate(-50%, -50%);
-        }
-
-        .cursor.hovered {
-            width: 32px;
-            height: 32px;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            line-height: 0.9;
-            color: var(--text);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            cursor: none;
-        }
-
-        .icon-svg {
-            width: 25.6px;
-            height: 25.6px;
-            stroke: var(--accent);
-            fill: none;
-            stroke-width: 1.5;
-            transition: 0.3s;
-        }
-
-        .tag {
-            font-family: var(--font-body);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4.8px 9.6px;
-            border: 1px solid var(--line);
-            font-size: 0.56rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            margin-bottom: 0.8rem;
-            transition: 0.3s;
-            white-space: nowrap;
-        }
-
-        .tag:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .tag.tag--accent {
-            color: var(--accent);
-            border-color: var(--accent);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .tag.tag--accent::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-            z-index: -1;
-        }
-
-        .tag.tag--accent:hover {
-            color: #000;
-        }
-
-        .tag.tag--accent:hover::before {
-            transform: scaleX(1);
-        }
-
-        .hero {
-            height: 100vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            padding: 0 var(--pad-x);
-        }
-
-        .hero-bg-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 17.6vw;
-            font-family: var(--font-display);
-            font-weight: 800;
-            color: var(--surface);
-            white-space: nowrap;
-            z-index: -1;
-            opacity: 0.6;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            z-index: 2;
-            width: 100%;
-        }
-
-        .hero-line {
-            overflow: hidden;
-            width: 100%;
-            margin-bottom: -0.4vw;
-        }
-
-        .hero-title {
-            font-size: 10.4vw;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            white-space: nowrap;
-            line-height: 0.85;
-        }
-
-        .hero-title--sm {
-            font-size: 7.6vw;
-            letter-spacing: -0.01em;
-        }
-
-        .hero-title.accent {
-            color: var(--accent);
-        }
-
-        .reveal-text {
-            display: block;
-            transform: translateY(110%);
-        }
-
-        .hero-footer {
-            position: absolute;
-            bottom: 2.4rem;
-            left: 0;
-            width: 100%;
-            padding: 0 var(--pad-x);
-            display: flex;
-            justify-content: space-between;
-            color: var(--text-dim);
-            font-size: 0.64rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .identity-section {
-            min-height: 64vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: var(--pad-y) var(--pad-x);
-            border-top: 1px solid var(--line);
-            position: relative;
-        }
-
-        .id-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3.2rem;
-            align-items: start;
-        }
-
-        .id-bio {
-            font-family: var(--font-display);
-            font-size: clamp(1.6rem, 3.2vw, 3.2rem);
-            line-height: 1.1;
-            font-weight: 700;
-        }
-
-        .id-highlight {
-            color: var(--accent);
-        }
-
-        .id-meta {
-            font-family: var(--font-body);
-            font-size: 0.96rem;
-            color: var(--text-dim);
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-            border-left: 1px solid var(--accent);
-            padding-left: 1.6rem;
-        }
-
-        .dimension-nav {
-            display: flex;
-            justify-content: space-between;
-            padding: 1.6rem var(--pad-x);
-            border-bottom: 1px solid var(--line);
-            background: rgba(5, 5, 5, 0.85);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            transition: transform 0.3s;
-        }
-
-        .dim-link {
-            font-family: var(--font-display);
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            transition: color 0.3s, transform 0.3s;
-            cursor: none;
-        }
-
-        .dim-link:hover {
-            color: var(--text);
-            transform: translateY(-2px);
-        }
-
-        .dim-link.active {
-            color: var(--accent);
-        }
-
-        .persona-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: stretch;
-            border-top: 1px solid var(--line);
-            position: relative;
-        }
-
-        .persona-sticky {
-            width: var(--sidebar-width);
-            height: 100vh;
-            position: sticky;
-            top: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 var(--pad-x);
-            border-right: 1px solid var(--line);
-            background: var(--bg);
-            z-index: 10;
-            container-type: inline-size;
-        }
-
-        .persona-group {
-            width: 100%;
-        }
-
-        .persona-label {
-            color: var(--text-dim);
-            font-size: 0.64rem;
-            letter-spacing: 1.6px;
-            margin-bottom: 0.8rem;
-            display: block;
-        }
-
-        .persona-title {
-            font-size: 11cqi;
-            font-weight: 800;
-            color: var(--text);
-            line-height: 1;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .persona-subtitle {
-            color: var(--accent);
-            margin-top: 1.6rem;
-            font-size: 0.72rem;
-            line-height: 1.5;
-            border-left: 1.6px solid var(--accent);
-            padding-left: 0.8rem;
-            max-width: 240px;
-        }
-
-        .persona-content {
-            width: calc(100% - var(--sidebar-width));
-            padding: var(--pad-y) var(--pad-x);
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .award-highlight {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            padding: 3.2rem;
-            margin-bottom: 4.8rem;
-            position: relative;
-            transition: border-color 0.3s;
-        }
-
-        .award-highlight:hover {
-            border-color: var(--accent);
-        }
-
-        .award-label {
-            position: absolute;
-            top: -9.6px;
-            left: 1.6rem;
-            background: var(--accent);
-            color: var(--bg);
-            font-size: 0.56rem;
-            font-weight: 700;
-            padding: 3.2px 9.6px;
-            letter-spacing: 1px;
-        }
-
-        .project-item {
-            position: relative;
-            padding: 2.8rem 1.6rem;
-            border: 1px solid var(--line);
-            border-top: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.6rem;
-            overflow: hidden;
-            z-index: 1;
-            transition: border-color 0.3s;
-        }
-
-        .project-item:first-of-type {
-            border-top: 1px solid var(--line);
-        }
-
-        .project-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--accent);
-            transform: scaleY(0);
-            transform-origin: bottom;
-            transition: transform 0.5s var(--ease-snap);
-            z-index: -1;
-        }
-
-        .project-item:hover .project-overlay {
-            transform: scaleY(1);
-        }
-
-        .project-item h3 {
-            transition: color 0.3s;
-            position: relative;
-            z-index: 2;
-            font-size: 1.6rem;
-        }
-
-        .project-item p {
-            transition: color 0.3s;
-            position: relative;
-            z-index: 2;
-            margin-top: 0.8rem;
-            opacity: 0.8;
-        }
-
-        .project-item:hover h3 {
-            color: #000;
-        }
-
-        .project-item:hover p {
-            color: #333;
-        }
-
-        .project-item:hover .tag {
-            color: #000;
-            border-color: #000;
-        }
-
-        .p-arrow {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .p-arrow svg {
-            width: 14.4px;
-            stroke: var(--text);
-            transition: 0.4s var(--ease-snap);
-        }
-
-        .project-item:hover .p-arrow {
-            border-color: #000;
-        }
-
-        .project-item:hover .p-arrow svg {
-            transform: translate(150%, -150%);
-            stroke: #000;
-        }
-
-        .p-arrow::after {
-            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'%3E%3C/line%3E%3Cpolyline points='7 7 17 7 17 17'%3E%3C/polyline%3E%3C/svg%3E");
-            position: absolute;
-            transform: translate(-150%, 150%);
-            transition: 0.4s var(--ease-snap);
-        }
-
-        .project-item:hover .p-arrow::after {
-            transform: translate(0, 0);
-        }
-
-        .timeline-node {
-            position: relative;
-            padding-left: 2.4rem;
-            margin-bottom: 4rem;
-            border-left: 1px solid var(--line);
-        }
-
-        .timeline-node::before {
-            content: '';
-            position: absolute;
-            left: -2.4px;
-            top: 0;
-            width: 4px;
-            height: 4px;
-            background: var(--accent);
-        }
-
-        .t-role {
-            font-size: 1.6rem;
-            margin-bottom: 0.4rem;
-            color: var(--text);
-        }
-
-        .t-org {
-            color: var(--text-dim);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            margin-bottom: 0.8rem;
-            letter-spacing: 1px;
-            display: block;
-        }
-
-        .rcy-progression {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .rcy-role-item {
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--line);
-            transition: border-color 0.3s;
-        }
-
-        .rcy-current {
-            border-color: var(--accent);
-            background: rgba(204, 255, 0, 0.03);
-        }
-
-        .rcy-role-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .rcy-year {
-            font-size: 0.56rem;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .rcy-badge {
-            font-size: 0.48rem;
-            padding: 2.4px 6.4px;
-            margin-bottom: 0;
-        }
-
-        .rcy-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: -0.02em;
-            font-family: var(--font-display);
-            line-height: 1;
-        }
-
-        .rcy-title--promoted {
-            color: var(--accent);
-        }
-
-        .rcy-arrow-down {
-            display: flex;
-            justify-content: flex-start;
-            padding-left: 1.2rem;
-            margin: 0.2rem 0;
-        }
-
-        .achiever-list {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-
-        .achiever-row {
-            position: relative;
-            padding: 3.2rem 1.6rem;
-            border-bottom: 1px solid var(--line);
-            display: grid;
-            grid-template-columns: 48px 1fr auto;
-            gap: 1.6rem;
-            align-items: start;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        .achiever-row:first-child {
-            border-top: 1px solid var(--line);
-        }
-
-        .achiever-row::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            top: 0;
-            background: var(--surface);
-            transform: scaleY(0);
-            transform-origin: bottom;
-            transition: transform 0.4s var(--ease-snap);
-            z-index: -1;
-            backface-visibility: hidden;
-        }
-
-        .achiever-row:hover::before {
-            transform: scaleY(1);
-        }
-
-        .achiever-row:hover {
-            border-color: var(--accent);
-        }
-
-        .achiever-row .ac-icon svg {
-            width: 2rem;
-            height: 2rem;
-            stroke-width: 1.2px;
-            transition: transform 0.4s var(--ease-snap), stroke 0.3s;
-        }
-
-        .achiever-row:hover .ac-icon svg {
-            transform: scale(1.1);
-            stroke: var(--accent);
-        }
-
-        .ac-content {
-            transition: transform 0.4s var(--ease-snap);
-        }
-
-        .achiever-row:hover .ac-content {
-            transform: translateX(10px);
-        }
-
-        .ac-content h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.4rem;
-            transition: color 0.3s;
-        }
-
-        .achiever-row:hover .ac-content h3 {
-            color: #fff;
-        }
-
-        .ac-content p {
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            transition: color 0.3s;
-        }
-
-        .achiever-row:hover .ac-content p {
-            color: #ccc;
-        }
-
-        .ac-badge {
-            font-size: 0.56rem;
-            text-transform: uppercase;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 3.2px 6.4px;
-            border-radius: 3.2px;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
-
-        .achiever-row:hover .ac-badge {
-            background: var(--accent);
-            color: #000;
-        }
-
-        .photo-vault {
-            min-height: 100vh;
-            padding: var(--pad-y) var(--pad-x);
-            border-top: 1px solid var(--line);
-            background: var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 3.2rem;
-            overflow: hidden;
-        }
-
-        .tag.tag--lens-highlight {
-            color: #000 !important;
-            background: var(--accent) !important;
-            border-color: var(--accent) !important;
-            font-weight: 700;
-            box-shadow: 0 0 12px rgba(204, 255, 0, 0.45);
-            text-shadow: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .tag.tag--lens-highlight:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(204, 255, 0, 0.75);
-        }
-
-        .vault-header {
-            flex: 1;
-            max-width: 320px;
-        }
-
-        .vault-stack-container {
-            position: relative;
-            width: 368px;
-            height: 464px;
-            perspective: 1000px;
-            transform-style: preserve-3d;
-            flex-shrink: 0;
-            margin: 0 auto;
-        }
-
-        .vault-stack-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: 11.2px solid #e8e8e8;
-            border-bottom-width: 41.6px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.55);
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease, filter 0.6s ease;
-            transform-origin: bottom center;
-            will-change: transform;
-            filter: grayscale(80%) sepia(20%);
-        }
-
-        .vault-stack-img:nth-child(1) { transform: rotate(-8deg) translateZ(0); z-index: 1; }
-        .vault-stack-img:nth-child(2) { transform: rotate(-3deg) translateZ(10px); z-index: 2; }
-        .vault-stack-img:nth-child(3) { transform: rotate(2deg) translateZ(20px); z-index: 3; }
-        .vault-stack-img:nth-child(4) { transform: rotate(7deg) translateZ(30px); z-index: 4; }
-        .vault-stack-img:nth-child(5) { transform: rotate(-1deg) translateZ(40px); z-index: 5; }
-
-        .vault-stack-container:hover .vault-stack-img {
-            filter: grayscale(0%) sepia(0%);
-            box-shadow: 0 16px 32px rgba(0,0,0,0.5);
-        }
-        .vault-stack-container:hover .vault-stack-img:nth-child(1) { transform: rotate(-16deg) translateX(-60px) translateY(10px) translateZ(0); }
-        .vault-stack-container:hover .vault-stack-img:nth-child(2) { transform: rotate(-8deg) translateX(-30px) translateY(5px) translateZ(10px); }
-        .vault-stack-container:hover .vault-stack-img:nth-child(3) { transform: rotate(0deg) translateY(-5px) translateZ(20px); }
-        .vault-stack-container:hover .vault-stack-img:nth-child(4) { transform: rotate(8deg) translateX(30px) translateY(5px) translateZ(30px); }
-        .vault-stack-container:hover .vault-stack-img:nth-child(5) { transform: rotate(16deg) translateX(60px) translateY(10px) translateZ(40px); }
-
-        .gallery-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(8, 8, 8, 0.95);
-            backdrop-filter: blur(15px);
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            display: none;
-            flex-direction: column;
-            transition: opacity 0.5s ease;
-        }
-
-        .gallery-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .gallery-close {
-            position: absolute;
-            top: 1.6rem;
-            right: 1.6rem;
-            width: 38.4px;
-            height: 38.4px;
-            border-radius: 50%;
-            border: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            background: rgba(0,0,0,0.5);
-            transition: 0.3s;
-            color: var(--text);
-        }
-        .gallery-close:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
-        .gallery-close svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .gallery-scroll-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 4.8rem var(--pad-x) 3.2rem var(--pad-x);
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .gallery-scroll-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        .gallery-grid {
-            columns: 3;
-            column-gap: 1.2rem;
-            column-fill: balance;
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            display: block;
-            height: auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 4.8px;
-            overflow: hidden;
-            transform: translateY(40px);
-            opacity: 0;
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            width: 100%;
-            aspect-ratio: var(--ratio);
-            display: block;
-            break-inside: avoid;
-            margin-bottom: 1.2rem;
-        }
-
-        .gallery-item.visible {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            opacity: 0;
-            transition: transform 0.7s ease, opacity 0.5s ease-in-out;
-        }
-
-        .gallery-item img.loaded {
-            opacity: 1;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .footer {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-top: 1px solid var(--line);
-            text-align: center;
-            padding: var(--pad-y) var(--pad-x);
-        }
-
-        .contact-header {
-            text-align: center;
-            margin-bottom: 2.4rem;
-        }
-
-        .contact-header-tag {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            letter-spacing: 3.2px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .contact-header h2 {
-            font-size: clamp(2rem, 4.8vw, 4rem);
-            font-weight: 800;
-            color: var(--text);
-            line-height: 1;
-            text-transform: uppercase;
-            margin-top: 0.4rem;
-        }
-
-        .contact-form {
-            width: 100%;
-            max-width: 416px;
-            margin: 1.6rem auto 2.4rem;
-        }
-
-        .contact-form .term-window {
-            width: 100%;
-            background: #000;
-            border: 1px solid rgba(204, 255, 0, 0.15);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 0 16px rgba(204, 255, 0, 0.06), inset 0 1px 0 rgba(204, 255, 0, 0.04);
-            transition: box-shadow 0.3s ease;
-        }
-
-        .contact-form .term-window:focus-within {
-            box-shadow: 0 0 25.6px rgba(204, 255, 0, 0.10), 0 0 48px rgba(204, 255, 0, 0.04), inset 0 1px 0 rgba(204, 255, 0, 0.08);
-        }
-
-        .contact-form .term-command {
-            min-height: 1.2em;
-        }
-
-        .contact-form .term-field {
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-
-        .contact-form .term-field-prompt {
-            display: inline-block;
-            min-width: 70px;
-        }
-
-        #contact-submit {
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .contact-form .term-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11.2px 16px;
-            background: #0a0a0a;
-            border-bottom: 1px solid rgba(204, 255, 0, 0.08);
-        }
-
-        .contact-form .term-dots {
-            display: flex;
-            gap: 6.4px;
-        }
-
-        .contact-form .term-dot {
-            width: 8.8px;
-            height: 8.8px;
-            border-radius: 50%;
-        }
-
-        .contact-form .term-dot--red { background: #FF5F57; }
-        .contact-form .term-dot--yellow { background: #FFBD2E; }
-        .contact-form .term-dot--green { background: #28C840; }
-
-        .contact-form .term-title {
-            margin-left: auto;
-            font-family: var(--font-body);
-            font-size: 0.52rem;
-            color: var(--text-dim);
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-        }
-
-        .contact-form .term-body {
-            padding: 19.2px 19.2px 16px;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 3.2px;
-        }
-
-        .contact-form .term-command {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.64rem;
-            color: var(--accent);
-            margin-bottom: 12.8px;
-            letter-spacing: 0.4px;
-        }
-
-        .contact-form .term-field {
-            display: flex;
-            align-items: baseline;
-            gap: 9.6px;
-            padding: 4.8px 0;
-        }
-
-        .contact-form .term-field-prompt {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.64rem;
-            color: var(--accent);
-            min-width: 56px;
-            flex-shrink: 0;
-        }
-
-        .contact-form .term-field input,
-        .contact-form .term-field textarea {
-            flex: 1;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 4.8px 0 4.8px 6.4px;
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.64rem;
-            color: var(--text);
-            outline: none;
-            caret-color: var(--accent);
-            transition: border-color 0.3s ease;
-            resize: none;
-            min-width: 0;
-        }
-
-        .contact-form .term-field input:focus,
-        .contact-form .term-field textarea:focus {
-            border-bottom-color: var(--accent);
-        }
-
-        .contact-form .term-field input::placeholder,
-        .contact-form .term-field textarea::placeholder {
-            color: #333;
-        }
-
-        .contact-form .term-field textarea {
-            min-height: 48px;
-        }
-
-        .contact-form .term-send {
-            display: block;
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-top: 1px solid rgba(204, 255, 0, 0.08);
-            margin-top: 9.6px;
-            padding: 11.2px 0 0;
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.68rem;
-            color: var(--text);
-            cursor: none;
-            text-align: left;
-            transition: color 0.3s ease;
-            letter-spacing: 0.4px;
-        }
-
-        .contact-form .term-send:hover {
-            color: var(--accent);
-        }
-
-        .contact-form .term-send.loading {
-            color: var(--text-dim);
-            animation: term-send-pulse 0.8s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes term-send-pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.7; }
-        }
-
-        .contact-form .term-status {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.6rem;
-            min-height: 0.96rem;
-            margin-top: 4.8px;
-            letter-spacing: 0.4px;
-        }
-
-        .contact-form .term-status.success {
-            color: var(--accent);
-        }
-
-        .contact-form .term-status.error {
-            color: #ff5f57;
-        }
-
-        @media (max-width: 1024px) {
-            :root {
-                --pad-x: 4.8vw;
-                --pad-y: 64px;
-                --nav-height: 48px;
-            }
-
-            .cursor {
-                display: none;
-            }
-
-            body {
-                cursor: auto;
-            }
-
-            a {
-                cursor: pointer;
-            }
-
-            .persona-section {
-                flex-direction: column;
-            }
-
-            .persona-sticky {
-                width: 100%;
-                height: auto;
-                position: sticky;
-                top: 47.2px;
-                padding: 1.2rem var(--pad-x);
-                border-right: none;
-                border-bottom: 1px solid var(--line);
-                background: rgba(5, 5, 5, 0.95);
-                z-index: 90;
-                margin-top: -1px;
-            }
-
-            .persona-title {
-                font-size: 2rem;
-                white-space: normal;
-                line-height: 1;
-            }
-
-            .persona-subtitle {
-                margin-top: 0.64rem;
-                border-left: none;
-                padding-left: 0;
-                border-top: 1.6px solid var(--accent);
-                padding-top: 0.64rem;
-                max-width: 100%;
-                font-size: 0.64rem;
-            }
-
-            .persona-content {
-                width: 100%;
-                padding: 2.4rem var(--pad-x);
-            }
-
-            .award-highlight {
-                padding: 2rem 1.2rem;
-                margin-bottom: 3.2rem;
-            }
-
-            .award-label {
-                left: 1.2rem;
-            }
-
-            .award-highlight h3 {
-                font-size: 1.44rem !important;
-            }
-
-            .project-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.8rem;
-                padding: 2rem 1.2rem;
-            }
-
-            .p-left {
-                padding-right: 2.4rem;
-            }
-
-            .p-arrow {
-                position: absolute;
-                top: 1.6rem;
-                right: 1.2rem;
-                width: 28.8px;
-                height: 28.8px;
-            }
-
-            .p-arrow svg {
-                width: 11.2px;
-            }
-
-            .p-arrow::after {
-                transform: scale(0.77) translate(-150%, 150%);
-            }
-
-            .project-item:hover .p-arrow::after {
-                transform: scale(0.77) translate(0, 0);
-            }
-
-            .achiever-row {
-                grid-template-columns: 1fr;
-                gap: 0.8rem;
-                padding: 2.4rem 0.8rem;
-            }
-
-            .hero-bg-text {
-                font-size: 20vw;
-                opacity: 0.4;
-            }
-
-            .hero-title {
-                font-size: 12vw;
-            }
-
-            .hero-title--sm {
-                font-size: 8.8vw;
-            }
-
-            .hero-content {
-                width: 100%;
-                overflow: hidden;
-            }
-
-            .id-grid {
-                grid-template-columns: 1fr;
-                gap: 2.4rem;
-            }
-
-            .id-bio {
-                font-size: 1.6rem;
-            }
-
-            .dimension-nav {
-                padding: 0 var(--pad-x);
-                height: var(--nav-height);
-                align-items: center;
-                overflow-x: auto;
-                white-space: nowrap;
-                gap: 1.2rem;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .dim-link {
-                font-size: 0.72rem;
-            }
-
-            .dimension-nav::-webkit-scrollbar {
-                display: none;
-            }
-
-            .photo-vault {
-                flex-direction: column;
-                justify-content: center;
-                text-align: center;
-                gap: 2.4rem;
-                height: auto;
-                padding-top: 4.8rem;
-                padding-bottom: 4.8rem;
-            }
-
-            .vault-header {
-                margin-right: 0;
-                max-width: 100%;
-            }
-
-            .vault-header h2 {
-                font-size: 2.4rem !important;
-            }
-
-            .vault-stack-container {
-                width: 60vw;
-                height: 72vw;
-                max-height: 320px;
-                max-width: 256px;
-            }
-
-            .gallery-grid {
-                columns: 2;
-                column-gap: 0.8rem;
-                column-fill: balance;
-            }
-            .gallery-item {
-                margin-bottom: 0.8rem;
-            }
-            .gallery-scroll-container {
-                padding-top: 4rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .gallery-grid {
-                columns: 1;
-                column-gap: 0;
-                column-fill: balance;
-            }
-            .gallery-item {
-                width: 100%;
-                margin-bottom: 0.8rem;
-            }
-
-            .footer-cta {
-                font-size: 9.6vw;
-            }
-
-            .loader-text {
-                font-size: 9.6vw;
-                width: 100%;
-                text-align: center;
-                margin: 0;
-            }
-
-            .footer-social {
-                flex-wrap: wrap !important;
-                justify-content: center;
-                padding: 0 var(--pad-x);
-            }
-
-            .footer-social .tag {
-                flex-basis: auto;
-                text-align: center;
-            }
-        }
-
-        @media (hover: none) {
-            .cursor {
-                display: none;
-            }
-
-            .p-arrow {
-                border-color: var(--text);
-            }
-
-            .p-arrow svg {
-                stroke: var(--text);
-            }
-        }
-
-        #dotted-surface {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 1.5s ease;
-        }
-
-        #dotted-surface canvas {
-            display: block;
-        }
-
-        /* SECTION: SKILL RADAR */
-        .radar-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: var(--pad-y) var(--pad-x);
-            border-top: 1px solid var(--line);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .radar-header {
-            text-align: center;
-            margin-bottom: 2.4rem;
-        }
-
-        .radar-header-tag {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            letter-spacing: 3.2px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .radar-header h2 {
-            font-size: clamp(2rem, 4.8vw, 4rem);
-            font-weight: 800;
-            color: var(--text);
-            line-height: 1;
-            text-transform: uppercase;
-            margin-top: 0.4rem;
-        }
-
-        .radar-wrapper {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            gap: 3.2rem;
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .radar-svg-container {
-            width: 100%;
-            max-width: 352px;
-            flex-shrink: 0;
-            position: relative;
-            aspect-ratio: 1;
-        }
-
-        .radar-svg-container svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            position: absolute;
-            inset: 0;
-        }
-
-        .radar-overlay {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .radar-overlay-label {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            line-height: 1.2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .radar-overlay-label.val-left {
-            transform: translate(-100%, -50%);
-            text-align: right;
-            align-items: flex-end;
-        }
-
-        .radar-overlay-label.val-right {
-            transform: translate(0, -50%);
-            text-align: left;
-            align-items: flex-start;
-        }
-
-        .radar-overlay-label .val {
-            font-family: var(--font-body);
-            font-size: clamp(8px, 2.4vw, 12.8px);
-            font-weight: 800;
-            color: var(--accent);
-            line-height: 1;
-        }
-
-        .radar-overlay-label .name {
-            font-family: var(--font-display);
-            font-size: clamp(4.8px, 1.4vw, 8px);
-            fill: none;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: block;
-        }
-
-        .radar-overlay-label .sub {
-            font-family: var(--font-body);
-            font-size: clamp(4px, 1vw, 6.4px);
-            color: #525252;
-            display: block;
-            margin-top: 1px;
-        }
-
-
-
-        .radar-grid {
-            fill: none;
-            stroke: var(--line);
-            stroke-width: 1.5;
-        }
-
-        .radar-grid--accent {
-            stroke: var(--line);
-            stroke-width: 1;
-        }
-
-        .radar-axis {
-            stroke: var(--line);
-            stroke-width: 1;
-        }
-
-        .radar-data {
-            fill: rgba(204, 255, 0, 0.06);
-            stroke: var(--accent);
-            stroke-width: 2;
-            stroke-linejoin: round;
-            transition: opacity 0.6s ease;
-        }
-
-        .radar-dot {
-            fill: var(--accent);
-            stroke: var(--bg);
-            stroke-width: 3;
-            transition: opacity 0.6s ease;
-        }
-
-
-
-        .radar-detail {
-            flex: 1;
-            min-width: 176px;
-            max-width: 280px;
-            display: flex;
-            flex-direction: column;
-            gap: 6.4px;
-        }
-
-        .radar-bar-row {
-            display: flex;
-            align-items: center;
-            gap: 11.2px;
-        }
-
-        .radar-bar-label {
-            font-family: var(--font-display);
-            font-size: 0.56rem;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            min-width: 88px;
-            text-align: right;
-        }
-
-        .radar-bar-track {
-            flex: 1;
-            height: 6.4px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 3.2px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .radar-bar-fill {
-            height: 100%;
-            background: var(--accent);
-            width: 0%;
-            border-radius: 2.4px;
-            transition: width 1.2s var(--ease-snap);
-        }
-
-        .radar-bar-val {
-            font-family: var(--font-body);
-            font-size: 0.64rem;
-            color: var(--accent);
-            min-width: 24px;
-            text-align: right;
-            font-weight: 700;
-        }
-
-        /* SECTION: SKILL TERMINAL */
-        .terminal-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: var(--pad-y) var(--pad-x);
-            border-top: 1px solid var(--line);
-            background: var(--bg);
-        }
-
-        .terminal {
-            width: 100%;
-            max-width: 688px;
-            margin: 0 auto;
-            background: #000;
-            border: 1px solid rgba(204, 255, 0, 0.15);
-            border-radius: 8px;
-            overflow: hidden;
-            font-family: 'JetBrains Mono', 'Space Mono', monospace;
-            font-size: 0.68rem;
-            box-shadow: 0 0 16px rgba(204, 255, 0, 0.06),
-                inset 0 1px 0 rgba(204, 255, 0, 0.04);
-            transition: box-shadow 0.5s ease;
-        }
-
-        .terminal:focus-within {
-            box-shadow: 0 0 16px rgba(204, 255, 0, 0.06),
-                inset 0 1px 0 rgba(204, 255, 0, 0.04);
-        }
-
-        .terminal-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12.8px 19.2px;
-            background: #0a0a0a;
-            border-bottom: 1px solid rgba(204, 255, 0, 0.08);
-        }
-
-        .terminal-dot {
-            width: 9.6px;
-            height: 9.6px;
-            border-radius: 50%;
-        }
-
-        .terminal-dot--red { background: #FF5F57; }
-        .terminal-dot--yellow { background: #FFBD2E; }
-        .terminal-dot--green { background: #28C840; }
-
-        .terminal-title {
-            margin-left: auto;
-            font-size: 0.56rem;
-            color: var(--text-dim);
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-        }
-
-        .terminal-body {
-            padding: 22.4px 25.6px;
-            min-height: 288px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .terminal-output {
-            flex: 1;
-            overflow-y: auto;
-            overflow-x: hidden;
-            min-height: 144px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .terminal-line {
-            margin-bottom: 2.4px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .terminal-line--prompt {
-            color: var(--accent);
-        }
-
-        .terminal-line--output {
-            color: var(--text);
-            padding-left: 2ch;
-        }
-
-        .terminal-line--highlight {
-            color: var(--text);
-            padding-left: 2ch;
-        }
-
-        .terminal-line--accent {
-            color: var(--accent);
-            padding-left: 2ch;
-        }
-
-        .terminal-line--dim {
-            color: #666;
-            padding-left: 2ch;
-        }
-
-        .terminal-line--skill {
-            display: flex;
-            gap: 1ch;
-            padding-left: 2ch;
-        }
-
-        .terminal-line--skill .terminal-skill-label {
-            flex-shrink: 0;
-            width: 18ch;
-            color: var(--accent);
-        }
-
-        .terminal-line--skill .terminal-skill-items {
-            flex: 1;
-        }
-
-        .terminal-cursor {
-            display: inline-block;
-            width: 8px;
-            height: 14.4px;
-            background: var(--accent);
-            box-shadow: 0 0 6.4px var(--accent);
-            animation: term-blink 1s step-end infinite;
-            vertical-align: text-bottom;
-            border-radius: 1px;
-        }
-
-        @keyframes term-blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .terminal-input-line {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 12.8px;
-            padding-top: 12.8px;
-            border-top: 1px solid rgba(204, 255, 0, 0.1);
-        }
-
-        .terminal-prompt {
-            color: var(--accent);
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .terminal-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text);
-            font-family: 'JetBrains Mono', 'Space Mono', monospace;
-            font-size: 0.76rem;
-            caret-color: var(--accent);
-        }
-
-        .terminal-input::placeholder {
-            color: #333;
-        }
-
-        .terminal-link {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 2.4px;
-            cursor: none;
-        }
-
-        .terminal-link:hover {
-            opacity: 0.7;
-        }
-
-        @media (max-width: 768px) {
-            .radar-wrapper {
-                flex-direction: column;
-                gap: 1.6rem;
-            }
-
-            .radar-svg-container {
-                max-width: 256px;
-            }
-
-            .radar-detail {
-                min-width: unset;
-                max-width: 100%;
-                width: 100%;
-            }
-
-            .radar-bar-label {
-                min-width: 64px;
-                font-size: 0.48rem;
-            }
-
-            .terminal-body {
-                padding: 11.2px 12.8px;
-                min-height: 192px;
-            }
-
-            .terminal {
-                font-size: 0.6rem;
-            }
-        }
-
-        /* SECTION: GITHUB FEED */
-        .github-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: var(--pad-y) var(--pad-x);
-            border-top: 1px solid var(--line);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .github-header {
-            text-align: center;
-            margin-bottom: 3.2rem;
-        }
-
-        .github-header-tag {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            letter-spacing: 3.2px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-        }
-
-        .github-header h2 {
-            font-size: clamp(2rem, 4.8vw, 4rem);
-            font-weight: 800;
-            color: var(--text);
-            line-height: 1;
-            text-transform: uppercase;
-            margin-top: 0.4rem;
-        }
-
-        .gh-stats {
-            display: flex;
-            gap: 1.6rem;
-            margin: 0 auto 3.2rem;
-            max-width: 560px;
-            width: 100%;
-        }
-
-        .gh-stat-card {
-            flex: 1;
-            text-align: center;
-            cursor: none;
-        }
-
-        .gh-stat-label {
-            font-family: var(--font-body);
-            font-size: 0.48rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 2.4px;
-            margin-bottom: 0.32rem;
-        }
-
-        .gh-stat-number {
-            font-family: var(--font-body);
-            font-size: clamp(1.6rem, 4vw, 2.8rem);
-            font-weight: 700;
-            color: var(--accent);
-            line-height: 1;
-            transition: opacity 0.3s ease;
-        }
-
-        .gh-stat-card:hover .gh-stat-number {
-            opacity: 0.6;
-        }
-
-        .gh-dashboard {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.6rem;
-            max-width: 560px;
-            margin: 0 auto 3.2rem;
-            width: 100%;
-        }
-
-        .gh-panel {
-            background: #000;
-            border: 1px solid rgba(204, 255, 0, 0.15);
-            box-shadow: 0 0 16px rgba(204, 255, 0, 0.06), inset 0 1px 0 rgba(204, 255, 0, 0.04);
-            overflow: hidden;
-        }
-
-        .gh-panel-header {
-            display: flex;
-            align-items: center;
-            gap: 6.4px;
-            padding: 9.6px 12.8px;
-            background: #0a0a0a;
-            border-bottom: 1px solid rgba(204, 255, 0, 0.08);
-            font-family: var(--font-body);
-            font-size: 0.48rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1.6px;
-        }
-
-        .gh-panel-dots {
-            display: flex;
-            gap: 4.8px;
-            flex-shrink: 0;
-        }
-
-        .gh-panel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .gh-panel-dot--red { background: #FF5F57; }
-        .gh-panel-dot--yellow { background: #FFBD2E; }
-        .gh-panel-dot--green { background: #28C840; }
-
-        .gh-panel-body {
-            padding: 1.2rem;
-        }
-
-        .gh-lang-row {
-            display: flex;
-            align-items: center;
-            gap: 9.6px;
-            padding: 4.8px 0;
-            cursor: none;
-        }
-
-        .gh-lang-name {
-            font-family: var(--font-body);
-            font-size: 0.6rem;
-            color: #666;
-            min-width: 64px;
-            text-align: right;
-            transition: color 0.2s ease;
-        }
-
-        .gh-lang-row:hover .gh-lang-name {
-            color: var(--text);
-        }
-
-        .gh-lang-bar-track {
-            flex: 1;
-            height: 4.8px;
-            background: rgba(255,255,255,0.06);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .gh-lang-bar-fill {
-            height: 100%;
-            width: 0%;
-            transition: width 1.2s var(--ease-snap);
-        }
-
-        .gh-lang-count {
-            font-family: var(--font-body);
-            font-size: 0.56rem;
-            color: #444;
-            min-width: 14.4px;
-            text-align: right;
-            font-weight: 700;
-        }
-
-        .gh-repo-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            cursor: none;
-            transition: all 0.2s ease;
-        }
-
-        .gh-repo-item:last-child {
-            border-bottom: none;
-        }
-
-        .gh-repo-item:hover {
-            padding-left: 6.4px;
-        }
-
-        .gh-repo-rank {
-            font-family: var(--font-display);
-            font-size: 0.64rem;
-            font-weight: 700;
-            color: #444;
-            min-width: 19.2px;
-            line-height: 1;
-            transition: color 0.2s ease;
-        }
-
-        .gh-repo-rank.top1 { color: var(--accent); }
-        .gh-repo-rank.top2 { color: #999; }
-        .gh-repo-rank.top3 { color: #666; }
-
-        .gh-repo-item:hover .gh-repo-rank {
-            color: var(--accent);
-        }
-
-        .gh-repo-lang-dot {
-            width: 6.4px;
-            height: 6.4px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .gh-repo-name {
-            flex: 1;
-            font-family: var(--font-body);
-            font-size: 0.64rem;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .gh-repo-name a {
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .gh-repo-name a:hover {
-            color: var(--accent);
-        }
-
-        .gh-repo-stars {
-            font-family: var(--font-body);
-            font-size: 0.56rem;
-            color: var(--text-dim);
-            white-space: nowrap;
-        }
-
-        .github-feed {
-            max-width: 560px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .github-event {
-            display: flex;
-            gap: 12.8px;
-            padding: 12.8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            cursor: none;
-            transition: all 0.2s ease;
-        }
-
-        .github-event:last-child {
-            border-bottom: none;
-        }
-
-        .github-event:hover {
-            padding-left: 6.4px;
-        }
-
-        .github-event-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
-            margin-top: 4px;
-        }
-
-        .github-event-dot.push { background: var(--accent); }
-        .github-event-dot.star { background: #ffd700; }
-        .github-event-dot.fork { background: #999; }
-        .github-event-dot.pr { background: #2ea043; }
-        .github-event-dot.issue { background: #d29922; }
-
-        .github-event-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .github-event-top {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 1.6px;
-        }
-
-        .github-event-badge {
-            font-family: var(--font-body);
-            font-size: 0.4rem;
-            font-weight: 600;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--accent);
-            flex-shrink: 0;
-            transition: color 0.2s ease;
-        }
-
-        .github-event-badge.star { color: #ffd700; }
-        .github-event-badge.fork { color: #999; }
-        .github-event-badge.pr { color: #2ea043; }
-        .github-event-badge.issue { color: #d29922; }
-
-        .github-event-repo {
-            font-family: var(--font-body);
-            font-size: 0.56rem;
-            color: #555;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .github-event-message {
-            font-family: var(--font-body);
-            font-size: 0.68rem;
-            color: var(--text);
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .github-event-message a {
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .github-event-message a:hover {
-            color: var(--accent);
-        }
-
-        .github-event-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 3.2px;
-        }
-
-        .github-event-time {
-            font-size: 0.52rem;
-            color: #444;
-            font-family: var(--font-body);
-        }
-
-        .github-event-branch {
-            font-size: 0.48rem;
-            color: var(--accent);
-            font-family: var(--font-body);
-            letter-spacing: 1px;
-            opacity: 0.5;
-        }
-
-        .github-commit-list {
-            margin-top: 6.4px;
-            padding-left: 0;
-            list-style: none;
-        }
-
-        .github-commit-item {
-            font-size: 0.6rem;
-            color: #666;
-            font-family: var(--font-body);
-            line-height: 1.6;
-            padding-left: 12.8px;
-            position: relative;
-        }
-
-        .github-commit-item::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: #444;
-        }
-
-        .github-commit-item a {
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .github-commit-item a:hover {
-            color: var(--accent);
-        }
-
-        .github-commit-more {
-            font-family: var(--font-body);
-            font-size: 0.56rem;
-            color: #444;
-            padding-left: 12.8px;
-            margin-top: 3.2px;
-        }
-
-        .github-loading,
-        .github-error,
-        .github-empty {
-            text-align: center;
-            color: #555;
-            font-family: var(--font-body);
-            font-size: 0.68rem;
-            letter-spacing: 2.4px;
-            text-transform: uppercase;
-            padding: 3.2rem 0;
-        }
-
-        .github-loading .blink {
-            animation: gh-blink 1s step-end infinite;
-        }
-
-        @keyframes gh-blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .github-error button {
-            background: transparent;
-            border: 1px solid rgba(204, 255, 0, 0.2);
-            color: var(--accent);
-            padding: 6.4px 19.2px;
-            font-family: var(--font-body);
-            font-size: 0.56rem;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            cursor: none;
-            margin-top: 12.8px;
-            transition: all 0.3s ease;
-        }
-
-        .github-error button:hover {
-            background: rgba(204, 255, 0, 0.08);
-            border-color: var(--accent);
-        }
-
-        .github-load-more-wrap {
-            text-align: center;
-            padding: 1.2rem 0 0.8rem;
-        }
-
-        .github-load-more {
-            background: transparent;
-            border: 1px solid rgba(204, 255, 0, 0.15);
-            color: var(--accent);
-            padding: 8px 25.6px;
-            font-family: var(--font-body);
-            font-size: 0.52rem;
-            letter-spacing: 2.4px;
-            text-transform: uppercase;
-            cursor: none;
-            transition: all 0.3s ease;
-        }
-
-        .github-load-more:hover {
-            background: rgba(204, 255, 0, 0.08);
-            border-color: var(--accent);
-        }
-
-        .github-load-more:disabled {
-            opacity: 0.3;
-            cursor: none;
-        }
-
-        .github-load-more.loading {
-            animation: gh-load-pulse 0.8s ease-in-out infinite;
-            letter-spacing: 4.8px;
-        }
-
-        @keyframes gh-load-pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.7; }
-        }
-
-        .gh-skeleton {
-            background: linear-gradient(90deg, #111 25%, #1c1c1c 50%, #111 75%);
-            background-size: 200% 100%;
-            animation: gh-skel-shimmer 1.8s ease-in-out infinite;
-            border-radius: 3.2px;
-        }
-
-        @keyframes gh-skel-shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        .gh-skeleton--stat {
-            width: 64px;
-            height: 35.2px;
-            margin: 0 auto;
-        }
-
-        .gh-skeleton--text {
-            height: 9.6px;
-            margin-bottom: 8px;
-        }
-
-        .gh-skeleton--text-sm {
-            height: 6.4px;
-            width: 55%;
-            margin-bottom: 11.2px;
-        }
-
-        .gh-skeleton--feed-row {
-            display: flex;
-            gap: 12.8px;
-            padding: 12.8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-        }
-
-        .gh-skeleton--feed-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            margin-top: 4px;
-        }
-
-        .gh-skeleton--feed-body {
-            flex: 1;
-        }
-
-        .gh-skeleton--feed-row:last-child {
-            border-bottom: none;
-        }
-
-        @media (max-width: 768px) {
-            .gh-stats {
-                gap: 1.2rem;
-                flex-wrap: wrap;
-            }
-
-            .gh-stat-card {
-                flex: 1 1 40%;
-                min-width: 80px;
-            }
-
-            .gh-dashboard {
-                grid-template-columns: 1fr;
-                gap: 1.2rem;
-            }
-
-            .github-event-message {
-                font-size: 0.64rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .terminal-body {
-                padding: 8px 9.6px;
-                min-height: 160px;
-            }
-        }
-    </style>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Saqin Noor",
-      "url": "https://saqin.is-a.dev",
-      "description": "Student, developer, leader, and achiever based in Dhaka.",
-      "sameAs": [
-        "https://github.com/SaqinNoor",
-        "https://www.instagram.com/saqin_noor/",
-        "https://www.facebook.com/saqin.noor",
-        "https://x.com/SaqinNoor"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Saqin Noor",
-      "url": "https://saqin.is-a.dev/"
-    }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saqin Noor — Frontend &amp; Creative Systems</title>
+  <meta name="description" content="Saqin Noor — student, frontend developer, leader, and achiever based in Dhaka. Interactive portfolio showcasing WebGL shaders, engineering builds, leadership, and photography." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" href="/favicon-192x192.png" />
+  <meta name="theme-color" content="#000000" />
+
+  <meta name="google-site-verification" content="VEOTwGvGFME2WQSmHp9SEV4SwZ4dd1r0f2nV0Z6xm88" />
+  <meta name="google-site-verification" content="OueL68kQ1eHoOMkwGgLY-b-a1Azf7aCWOesiWeicNSw" />
+  <link rel="canonical" href="https://saqin.is-a.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://saqin.is-a.dev/" />
+  <meta property="og:title" content="Saqin Noor — Frontend &amp; Creative Systems" />
+  <meta property="og:description" content="Saqin Noor — student, frontend developer, leader, and achiever based in Dhaka. Interactive portfolio showcasing WebGL shaders, engineering builds, leadership, and photography." />
+  <meta property="og:image" content="https://saqin.is-a.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Saqin Noor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Saqin Noor — Frontend &amp; Creative Systems" />
+  <meta name="twitter:description" content="Saqin Noor — student, frontend developer, leader, and achiever based in Dhaka." />
+  <meta name="twitter:image" content="https://saqin.is-a.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Saqin Noor",
+    "url": "https://saqin.is-a.dev",
+    "description": "Student, developer, leader, and achiever based in Dhaka.",
+    "sameAs": [
+      "https://github.com/SaqinNoor",
+      "https://www.instagram.com/saqin_noor/",
+      "https://www.facebook.com/saqin.noor",
+      "https://x.com/SaqinNoor"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Saqin Noor",
+    "url": "https://saqin.is-a.dev/"
+  }
+  </script>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- SECTION: LOADER -->
-    <div class="acid-loader">
-        <div class="loader-grid"></div>
-        <div class="loader-scan"></div>
-        <div class="loader-content">
-            <div class="loader-counter">00</div>
-            <div class="loader-status">INITIALIZING SYSTEM</div>
-            <div class="loader-line"></div>
+  <!-- Fast sterile calibration intro -->
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-mark">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="24" cy="24" r="14" stroke-opacity="0.85" />
+          <line x1="24" y1="2" x2="24" y2="12" />
+          <line x1="24" y1="36" x2="24" y2="46" />
+          <line x1="2" y1="24" x2="12" y2="24" />
+          <line x1="36" y1="24" x2="46" y2="24" />
+          <circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="boot-readout">
+        <span id="boot-status">CALIBRATING</span>
+        <span id="boot-pct">00%</span>
+      </div>
+      <div class="boot-bar-track">
+        <div class="boot-bar-fill" id="boot-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle architectural vertical grid frame -->
+  <div class="blueprint-rails" aria-hidden="true"></div>
+
+  <!-- Subtle optical reticle follower (desktop fine pointer only) -->
+  <div class="reticle" id="reticle" aria-hidden="true"></div>
+  <div class="reticle-coords" id="reticle-coords" aria-hidden="true"></div>
+
+  <!-- Fixed header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="7" />
+            <line x1="12" y1="2" x2="12" y2="6" />
+            <line x1="12" y1="18" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="6" y2="12" />
+            <line x1="18" y1="12" x2="22" y2="12" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span>Saqin Noor</span>
+        <span class="brand-slash">/</span>
+        <span class="brand-node">saqin.is-a.dev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-pill" id="nav-pill" aria-hidden="true"></div>
+        <a href="#work" class="nav-link" data-nav="work">Work</a>
+        <a href="#leadership" class="nav-link" data-nav="leadership">Leadership</a>
+        <a href="#honors" class="nav-link" data-nav="honors">Honors</a>
+        <a href="#systems" class="nav-link" data-nav="systems">Systems</a>
+        <a href="#lens" class="nav-link" data-nav="lens">Lens</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="clock-readout" title="Local time in Dhaka">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>DHK</span>
+          <span id="dhk-clock">--:--:--</span>
         </div>
+        <a href="#contact" class="btn btn--primary btn--compact">Contact</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#work">Work <span class="mono">01</span></a>
+    <a href="#leadership">Leadership <span class="mono">02</span></a>
+    <a href="#honors">Honors <span class="mono">03</span></a>
+    <a href="#systems">Systems <span class="mono">04</span></a>
+    <a href="#lens">Lens <span class="mono">05</span></a>
+    <a href="#contact">Contact <span class="mono">→</span></a>
+  </div>
+
+  <main id="main-content">
+    <!-- ── HERO ── -->
+    <section class="hero" id="top">
+      <div class="hero-canvas-wrap" id="hero-shader"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="shell hero-inner">
+        <div class="hero-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Dhaka, Bangladesh · 23.7465° N, 90.4152° E · ISC—27</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-title-row"><span>Saqin Noor</span></span>
+          <span class="hero-title-row hero-title-row--muted"><span id="hero-scramble">Frontend &amp; WebGL</span></span>
+        </h1>
+
+        <div class="hero-grid-row">
+          <div>
+            <p class="hero-lead">
+              Student at <strong>Ideal School &amp; College</strong> building sharp interfaces, real-time shaders, and 3D web experiences — defined by engineering, leadership, and competitive craft.
+            </p>
+            <div class="hero-actions">
+              <a href="#work" class="btn btn--primary">Explore selected work</a>
+              <a href="#contact" class="btn btn--ghost">Get in touch</a>
+            </div>
+          </div>
+
+          <!-- Interactive GLSL Shader Control Console -->
+          <div class="shader-console" aria-label="Live background shader controls">
+            <div class="shader-console-top">
+              <span><strong>OPTICAL FIELD</strong> · GLSL</span>
+              <span id="shader-mode-readout">MODE 01 / HALFTONE</span>
+            </div>
+            <div class="shader-modes" role="group" aria-label="Shader mode">
+              <button type="button" class="shader-mode-btn is-active" data-shader-mode="0" data-label="HALFTONE" aria-pressed="true">Halftone</button>
+              <button type="button" class="shader-mode-btn" data-shader-mode="1" data-label="MATRIX" aria-pressed="false">Matrix</button>
+              <button type="button" class="shader-mode-btn" data-shader-mode="2" data-label="DITHER" aria-pressed="false">Dither</button>
+            </div>
+            <label class="shader-slider-row" for="shader-density">
+              <span>Density</span>
+              <input id="shader-density" class="shader-range" type="range" min="0.5" max="1.8" step="0.05" value="1.1" />
+              <span id="shader-density-val">1.10×</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bar">
+        <div class="hero-bar-inner" id="hero-telemetry"></div>
+      </div>
+    </section>
+
+    <!-- Live halftone signal divider -->
+    <div class="signal-strip" aria-hidden="true">
+      <canvas id="signal-strip-canvas"></canvas>
     </div>
 
-    <!-- SECTION: OVERLAY EFFECTS -->
-    <div class="noise-overlay"></div>
-    <div class="cursor"></div>
+    <!-- ── WORK ── -->
+    <section class="section" id="work">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
 
-    <main>
-        <!-- SECTION: HERO -->
-        <section class="hero">
-            <div id="dotted-surface"></div>
-            <div class="hero-bg-text" data-speed="-0.2">ARCHITECT</div>
-
-            <div class="hero-content">
-                <div class="hero-line">
-                    <h1 class="hero-title"><span class="reveal-text">SAQIN</span></h1>
-                </div>
-                <div class="hero-line">
-                    <h1 class="hero-title accent"><span class="reveal-text">NOOR</span></h1>
-                </div>
-                <div class="hero-line">
-                    <h1 class="hero-title--sm"><span class="reveal-text">ISC—27</span></h1>
-                </div>
-            </div>
-
-            <div class="hero-footer">
-                <span>Based in DHK</span>
-                <span>(SCROLL)</span>
-                <span>2026
-                </span>
-            </div>
-        </section>
-
-        <!-- SECTION: IDENTITY -->
-        <section class="identity-section">
-            <div class="id-grid">
-                <div class="id-bio">
-                    <span class="reveal-bio">STUDENT OF</span><br>
-                    <span class="reveal-bio id-highlight">IDEAL SCHOOL & COLLEGE</span>
-                </div>
-                <div class="id-meta">
-                    <span class="reveal-bio">BATCH 27</span>
-                    <span class="reveal-bio">DHAKA, BANGLADESH</span>
-                    <span class="reveal-bio" style="color: var(--text);">DEFINED BY THREE IDENTITIES.</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION: NAVIGATION -->
-        <nav class="dimension-nav">
-            <a href="#dev" class="dim-link magnetic" data-target="#dev">01 / DEV</a>
-            <a href="#leader" class="dim-link magnetic" data-target="#leader">02 / LEADER</a>
-            <a href="#achiever" class="dim-link magnetic" data-target="#achiever">03 / ACHIEVER</a>
-        </nav>
-
-        <!-- SECTION: DEVELOPER -->
-        <section id="dev" class="persona-section">
-            <div class="persona-sticky">
-                <div class="persona-group">
-                    <span class="persona-label">01 — IDENTITY</span>
-                    <h2 class="persona-title">DEV</h2>
-                </div>
-                <div class="persona-subtitle">
-                    CREATING INTERACTIVE<br>DIGITAL EXPERIENCES.
-                </div>
-            </div>
-            <div class="persona-content">
-
-                <div class="award-highlight magnetic">
-                    <div class="award-label">MAJOR RECOGNITION</div>
-                    <div class="tag tag--accent">WEB DEVELOPMENT</div>
-                    <h3 style="font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.1;">Champion</h3>
-                    <p style="color: var(--text-dim); margin-bottom: 0.5rem;">3rd IAIT National IT Fest 2026</p>
-                    <p style="color: var(--text);">Segment: <strong>Web Development</strong></p>
-                    <p style="color: var(--text-dim); margin-top: 0.5rem;">Winning entry: <a
-                            href="https://nsoe-project.vercel.app" target="_blank" class="terminal-link">The Nervous
-                            System of the Earth</a></p>
-                </div>
-
-                <div class="award-highlight magnetic">
-                    <div class="award-label">MAJOR RECOGNITION</div>
-                    <div class="tag tag--accent">FRONT-END DEVELOPMENT</div>
-                    <h3 style="font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.1;">Runners up</h3>
-                    <p style="color: var(--text-dim); margin-bottom: 0.5rem;">INIT 6.0 by Notre Dame Information and
-                        Technology Club</p>
-                    <p style="color: var(--text);">Segment: <strong>Web Design</strong></p>
-                    <p style="color: var(--text-dim); margin-top: 0.5rem;">Entry: <a
-                            href="https://nsoe-project.vercel.app" target="_blank" class="terminal-link">The Nervous
-                            System of the Earth</a></p>
-                </div>
-
-                <div class="award-highlight magnetic">
-
-                    <div class="award-label">MAJOR RECOGNITION</div>
-                    <div class="tag tag--accent">COMPETITIVE PROGRAMMING</div>
-                    <h3 style="font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.1;">1st Runners Up</h3>
-                    <p style="color: var(--text-dim); margin-bottom: 0.5rem;">2nd IAIT National IT Festival</p>
-                    <p style="color: var(--text);">Segment: <strong>Web Development</strong></p>
-                </div>
-
-                <div style="margin-top: 6rem;">
-                    <div class="tag tag--accent" style="margin-bottom: 2rem;">HIGHLIGHTED WORKS</div>
-                    <div class="project-item magnetic">
-                        <div class="project-overlay"></div>
-                        <div class="p-left">
-                            <div
-                                style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; transform: translateY(-10px);">
-                                <div class="tag tag--accent" style="font-size: 0.6rem; margin-bottom: 0;">3RD IAIT
-                                    CHAMPION</div>
-                                <div class="tag tag--accent" style="font-size: 0.6rem; margin-bottom: 0;">INIT 6.0
-                                    RUNNERS UP</div>
-                            </div>
-                            <h3>The Nervous System of the Earth</h3>
-
-                            <p>3D visualization of global subsea cables using Three.js and GeoJSON data.</p>
-                        </div>
-                        <a href="https://nsoe-project.vercel.app" target="_blank" class="p-arrow">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="project-item magnetic">
-                        <div class="project-overlay"></div>
-                        <div class="p-left">
-                            <div
-                                style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; transform: translateY(-10px);">
-                                <div class="tag tag--accent" style="font-size: 0.6rem; margin-bottom: 0;">LIVE AT
-                                    IAITORG.INFO</div>
-                            </div>
-                            <h3>IAIT Website</h3>
-                            <p>Official site for Ideal Association of Informatics &amp; Technology, with a Supabase
-                                backend, member accounts and an admin panel.</p>
-                        </div>
-                        <a href="https://iaitorg.info" target="_blank" class="p-arrow">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="project-item magnetic">
-                        <div class="project-overlay"></div>
-                        <div class="p-left">
-                            <h3>6th NELC Homepage</h3>
-                            <p>Official event portal for Ideal English Language Club's 6th national fest.</p>
-                        </div>
-                        <a href="https://6thnelc.vercel.app" target="_blank" class="p-arrow">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="project-item magnetic">
-                        <div class="project-overlay"></div>
-                        <div class="p-left">
-                            <h3>IELC Official Site</h3>
-                            <p>A proposed modern redesign for the institutional presence.</p>
-                        </div>
-                        <a href="https://ielc-homepage.vercel.app" target="_blank" class="p-arrow">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION: LEADER -->
-        <section id="leader" class="persona-section">
-            <div class="persona-sticky">
-                <div class="persona-group">
-                    <span class="persona-label">02 — IDENTITY</span>
-                    <h2 class="persona-title">LEADER</h2>
-                </div>
-                <div class="persona-subtitle">
-                    ROLE MODEL.<br>SETTING STANDARDS.
-                </div>
-            </div>
-            <div class="persona-content">
-
-                <div class="timeline-node">
-                    <div class="tag tag--accent">IAIT</div>
-                    <span class="t-org" style="margin-bottom: 1.5rem; display: block;">Ideal Association of
-                        Informatics &amp; Technology</span>
-
-                    <div class="rcy-progression" style="margin: 1.5rem 0;">
-                        <div class="rcy-role-item rcy-current">
-                            <div class="rcy-role-meta">
-                                <span class="rcy-year">2026 — 2027</span>
-                                <div class="tag rcy-badge"
-                                    style="margin-bottom: 0; border-color: var(--accent); color: var(--accent);">8TH
-                                    EXECUTIVE COMMITTEE</div>
-                            </div>
-                            <h4 class="rcy-title rcy-title--promoted">Vice President of Digital Media &amp; Graphics</h4>
-                        </div>
-                    </div>
-
-                    <p style="line-height: 1.6; color: #bbb;">Leading the Digital Media &amp; Graphics department. The
-                        department handles all social media posts, all graphics design, teaching members graphics
-                        design, and every event design.</p>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="tag tag--accent">BANGLADESH SCOUTS</div>
-                    <span class="t-org">Ideal School & College Unit</span>
-
-                    <div class="rcy-progression" style="margin: 1.5rem 0;">
-                        <div class="rcy-role-item rcy-past">
-                            <div class="rcy-role-meta">
-                                <span class="rcy-year">2023 — 2025</span>
-                            </div>
-                            <h4 class="rcy-title">Asst. Patrol Leader</h4>
-                        </div>
-                        <div class="rcy-arrow-down">
-                            <svg width="16" height="24" viewBox="0 0 16 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <line x1="8" y1="0" x2="8" y2="18" stroke="var(--accent)" stroke-width="1.5" />
-                                <polyline points="2,13 8,20 14,13" stroke="var(--accent)" stroke-width="1.5" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </div>
-                        <div class="rcy-role-item rcy-current">
-                            <div class="rcy-role-meta">
-                                <span class="rcy-year">2025 — 2027</span>
-                            </div>
-                            <h4 class="rcy-title rcy-title--promoted">Senior Patrol Leader</h4>
-                        </div>
-                    </div>
-
-                    <p style="line-height: 1.6; color: #bbb; margin-bottom: 1rem;">Leading a unit of 200+ Scouts and Cub
-                        Scouts through classes, camps, and events. Responsible for unit discipline and commanding parade
-                        team.</p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <div class="tag" style="border-color: var(--accent); color: var(--accent);">PARADE CHAMPION 2024
-                        </div>
-                        <div class="tag" style="border-color: var(--accent); color: var(--accent);">PARADE RUNNERS UP
-                            2025</div>
-                        <div class="tag" style="border-color: var(--accent); color: var(--accent);">PARADE RUNNERS UP
-                            2026</div>
-                    </div>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="tag tag--accent">RED CRESCENT SOCIETY</div>
-                    <span class="t-org" style="margin-bottom: 1.5rem; display: block;">BEISC RCY Team</span>
-
-                    <div class="rcy-progression">
-                        <div class="rcy-role-item rcy-past">
-                            <div class="rcy-role-meta">
-                                <span class="rcy-year">2024 — 2026</span>
-                                <div class="tag rcy-badge" style="margin-bottom: 0;">EXECUTIVE COMMITTEE</div>
-                            </div>
-                            <h4 class="rcy-title">Asst. Sub Team Leader</h4>
-                        </div>
-                        <div class="rcy-arrow-down">
-                            <svg width="16" height="24" viewBox="0 0 16 24" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <line x1="8" y1="0" x2="8" y2="18" stroke="var(--accent)" stroke-width="1.5" />
-                                <polyline points="2,13 8,20 14,13" stroke="var(--accent)" stroke-width="1.5" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </div>
-                        <div class="rcy-role-item rcy-current">
-                            <div class="rcy-role-meta">
-                                <span class="rcy-year">2026 — 2027</span>
-                                <div class="tag rcy-badge"
-                                    style="margin-bottom: 0; border-color: var(--accent); color: var(--accent);">CORE
-                                    COMMITTEE</div>
-                            </div>
-                            <h4 class="rcy-title rcy-title--promoted">Deputy Leader</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="tag tag--accent">CAMPUS LEADERSHIP</div>
-                    <h3 class="t-role">Head Volunteer</h3>
-                    <span class="t-org">Ideal School & College</span>
-                    <p style="line-height: 1.6; color: #bbb;">Working hard to ensure discipline among students and
-                        vetting their uniforms along with handling complex scenarios that arise during school time and
-                        events.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION: ACHIEVER -->
-        <section id="achiever" class="persona-section">
-            <div class="persona-sticky">
-                <div class="persona-group">
-                    <span class="persona-label">03 — IDENTITY</span>
-                    <h2 class="persona-title">ACHIEVER</h2>
-                </div>
-                <div class="persona-subtitle">
-                    WINNING IS A HABIT.<br>EXCELLENCE IS STANDARD.
-                </div>
-            </div>
-            <div class="persona-content">
-
-                <div class="achiever-list">
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="code"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>3rd IAIT National IT Fest 2026</p>
-                        </div>
-                        <div class="ac-badge">WEB DEVELOPMENT</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="pen-tool"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>3rd IAIT National IT Fest 2026</p>
-                        </div>
-                        <div class="ac-badge">LOGO DESIGN</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="notebook-pen"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>3rd IAIT National IT Fest 2026</p>
-                        </div>
-                        <div class="ac-badge">STORY WRITING</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="telescope"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>9th Notre Dame National Earth & Space Summit<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">ASTRO & ECO IDEATION</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="book-open"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>9th Notre Dame National English Carnival<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">BOOK BASED QUIZ</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="mountain"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>8th Notre Dame National Earth & Space Summit<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">EARTH SCIENCE OLYMPIAD</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="briefcase"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Champion</h3>
-                            <p>2nd Notre Dame Virtual Business Combat 2025<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre
-                                    Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">BUSINESS</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="languages"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>1st Place</h3>
-                            <p>4th Viqarunnisa English Language Fiesta<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Viqarunnisa Noon School & College</span>
-                            </p>
-                        </div>
-                        <div class="ac-badge">SPELL BEE</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="image"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Runners Up</h3>
-                            <p>3rd IAIT National IT Fest 2026</p>
-                        </div>
-                        <div class="ac-badge">POSTER DESIGN</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="camera"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>1st Runners Up</h3>
-                            <p>6th National English Language Carnival<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Ideal School & College</span></p>
-                        </div>
-                        <div class="ac-badge">PHOTOGRAPHY</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="feather"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Runner up</h3>
-                            <p>9th Notre Dame National Earth & Space Summit<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">SCI-FI STORY WRITING</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="message-square"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>2nd Runner up</h3>
-                            <p>9th Notre Dame National English Carnival<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Notre Dame College</span></p>
-                        </div>
-                        <div class="ac-badge">REVIEW SUBMISSION</div>
-                    </div>
-                    <div class="achiever-row magnetic">
-                        <div class="ac-icon">
-                            <i data-lucide="landmark"></i>
-                        </div>
-                        <div class="ac-content">
-                            <h3>Special Mention 1</h3>
-                            <p>Scholastica Model United Nations IX<br><span
-                                    style="font-size: 0.85em; opacity: 0.8;">Delegate of Oman — GA6 (Legal)</span></p>
-                        </div>
-                        <div class="ac-badge">MUN</div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION: SKILL RADAR -->
-        <section class="radar-section">
-
-            <div class="radar-header">
-                <div class="radar-header-tag">PROFICIENCY</div>
-                <h2>SKILL <span style="color: var(--accent);">RADAR</span></h2>
-            </div>
-
-            <div class="radar-wrapper">
-                <div class="radar-svg-container">
-                    <svg viewBox="-220 -220 440 440" id="radar-chart"></svg>
-                </div>
-                <div class="radar-detail" id="radar-detail"></div>
-            </div>
-        </section>
-
-        <!-- SECTION: SKILL TERMINAL -->
-        <section class="terminal-section">
-
-            <div class="terminal" id="skill-terminal">
-
-                <div class="terminal-header">
-                    <span class="terminal-dot terminal-dot--red"></span>
-                    <span class="terminal-dot terminal-dot--yellow"></span>
-                    <span class="terminal-dot terminal-dot--green"></span>
-                    <span class="terminal-title">SAQIN — TERMINAL</span>
-                </div>
-
-                <div class="terminal-body">
-                    <div class="terminal-output" id="terminal-output"></div>
-                    <div class="terminal-input-line">
-                        <span class="terminal-prompt">saqin:~$</span>
-                        <input type="text" class="terminal-input" id="terminal-input" placeholder="type help" autocomplete="off" spellcheck="false">
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECTION: GITHUB FEED -->
-        <section class="github-section">
-
-            <div class="github-header">
-                <div class="github-header-tag">OPEN SOURCE ECOSYSTEM</div>
-                <h2>GITHUB <span style="color: var(--accent);">ACTIVITY</span></h2>
-            </div>
-
-            <div class="gh-stats" id="gh-stats">
-                <div class="gh-stat-card"><div class="gh-skeleton gh-skeleton--stat"></div></div>
-                <div class="gh-stat-card"><div class="gh-skeleton gh-skeleton--stat"></div></div>
-                <div class="gh-stat-card"><div class="gh-skeleton gh-skeleton--stat"></div></div>
-            </div>
-
-            <div class="gh-dashboard">
-                <div class="gh-panel">
-                    <div class="gh-panel-header">
-                        <span class="gh-panel-dots">
-                            <span class="gh-panel-dot gh-panel-dot--red"></span>
-                            <span class="gh-panel-dot gh-panel-dot--yellow"></span>
-                            <span class="gh-panel-dot gh-panel-dot--green"></span>
-                        </span>
-                        LANGUAGES
-                    </div>
-                    <div class="gh-panel-body" id="gh-languages">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:85%"></div>
-                        <div class="gh-skeleton gh-skeleton--text" style="width:65%"></div>
-                        <div class="gh-skeleton gh-skeleton--text" style="width:75%"></div>
-                        <div class="gh-skeleton gh-skeleton--text" style="width:55%"></div>
-                    </div>
-                </div>
-                <div class="gh-panel">
-                    <div class="gh-panel-header">
-                        <span class="gh-panel-dots">
-                            <span class="gh-panel-dot gh-panel-dot--red"></span>
-                            <span class="gh-panel-dot gh-panel-dot--yellow"></span>
-                            <span class="gh-panel-dot gh-panel-dot--green"></span>
-                        </span>
-                        TOP REPOS
-                    </div>
-                    <div class="gh-panel-body" id="gh-toprepos">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:80%"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm"></div>
-                        <div class="gh-skeleton gh-skeleton--text" style="width:70%;margin-top:10px"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm"></div>
-                        <div class="gh-skeleton gh-skeleton--text" style="width:75%;margin-top:10px"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="github-feed" id="github-feed">
-                <div class="gh-skeleton--feed-row">
-                    <div class="gh-skeleton gh-skeleton--feed-dot"></div>
-                    <div class="gh-skeleton--feed-body">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:35%"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm" style="width:65%"></div>
-                    </div>
-                </div>
-                <div class="gh-skeleton--feed-row">
-                    <div class="gh-skeleton gh-skeleton--feed-dot"></div>
-                    <div class="gh-skeleton--feed-body">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:40%"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm" style="width:70%"></div>
-                    </div>
-                </div>
-                <div class="gh-skeleton--feed-row">
-                    <div class="gh-skeleton gh-skeleton--feed-dot"></div>
-                    <div class="gh-skeleton--feed-body">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:30%"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm" style="width:60%"></div>
-                    </div>
-                </div>
-                <div class="gh-skeleton--feed-row">
-                    <div class="gh-skeleton gh-skeleton--feed-dot"></div>
-                    <div class="gh-skeleton--feed-body">
-                        <div class="gh-skeleton gh-skeleton--text" style="width:45%"></div>
-                        <div class="gh-skeleton gh-skeleton--text-sm" style="width:55%"></div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- SECTION: PHOTO VAULT -->
-        <section class="photo-vault">
-            <div class="vault-header">
-                <div class="tag tag--lens-highlight">THE LENS</div>
-                <h2 style="font-size: 4rem; font-family: var(--font-display); font-weight: 800; line-height: 1; margin-top: 1rem;">
-                    SONY<br>DSC-W110
-                </h2>
-                <p style="margin-top: 1.5rem; color: var(--text-dim); font-size: 0.9rem; letter-spacing: 2px;">CLICK TO VIEW GALLERY</p>
-            </div>
-            <div class="vault-stack-container magnetic">
-                <img decoding="async" src="Photographs/1_thumb.webp" class="vault-stack-img" alt="DSC W110 Photo 1">
-                <img decoding="async" src="Photographs/2_thumb.webp" class="vault-stack-img" alt="DSC W110 Photo 2">
-                <img decoding="async" src="Photographs/3_thumb.webp" class="vault-stack-img" alt="DSC W110 Photo 3">
-                <img decoding="async" src="Photographs/4_thumb.webp" class="vault-stack-img" alt="DSC W110 Photo 4">
-                <img decoding="async" src="Photographs/5_thumb.webp" class="vault-stack-img" alt="DSC W110 Photo 5">
-            </div>
-        </section>
-
-        <!-- SECTION: GALLERY OVERLAY -->
-        <div class="gallery-overlay">
-            <div class="gallery-close magnetic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </div>
-            <div class="gallery-scroll-container" data-lenis-prevent>
-                <div class="gallery-grid" id="gallery-grid">
-                    <div class="gallery-item" style="--ratio: 0.54; transition-delay: 0.00s"><img src="Photographs/2_thumb.webp" loading="lazy" alt="DSC W110 Photo 2"></div>
-                    <div class="gallery-item" style="--ratio: 0.54; transition-delay: 0.05s"><img src="Photographs/11_thumb.webp" loading="lazy" alt="DSC W110 Photo 11 — Sylvan Sanctuary"></div>
-                    <div class="gallery-item" style="--ratio: 1.63; transition-delay: 0.10s"><img src="Photographs/5_thumb.webp" loading="lazy" alt="DSC W110 Photo 5"></div>
-                    <div class="gallery-item" style="--ratio: 0.75; transition-delay: 0.15s"><img src="Photographs/6_thumb.webp" loading="lazy" alt="DSC W110 Photo 6"></div>
-                    <div class="gallery-item" style="--ratio: 0.56; transition-delay: 0.20s"><img src="Photographs/10_thumb.webp" loading="lazy" alt="DSC W110 Photo 10"></div>
-                    <div class="gallery-item" style="--ratio: 1.78; transition-delay: 0.25s"><img src="Photographs/9_thumb.webp" loading="lazy" alt="DSC W110 Photo 9"></div>
-                    <div class="gallery-item" style="--ratio: 1.78; transition-delay: 0.30s"><img src="Photographs/7_thumb.webp" loading="lazy" alt="DSC W110 Photo 7"></div>
-                    <div class="gallery-item" style="--ratio: 1.78; transition-delay: 0.35s"><img src="Photographs/1_thumb.webp" loading="lazy" alt="DSC W110 Photo 1"></div>
-                    <div class="gallery-item" style="--ratio: 0.75; transition-delay: 0.40s"><img src="Photographs/3_thumb.webp" loading="lazy" alt="DSC W110 Photo 3"></div>
-                    <div class="gallery-item" style="--ratio: 0.56; transition-delay: 0.45s"><img src="Photographs/8_thumb.webp" loading="lazy" alt="DSC W110 Photo 8"></div>
-                    <div class="gallery-item" style="--ratio: 1.78; transition-delay: 0.50s"><img src="Photographs/4_thumb.webp" loading="lazy" alt="DSC W110 Photo 4"></div>
-                </div>
-            </div>
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">01 · Selected Work</div>
+            <h2 class="section-title">Built for speed, clarity, and visual precision.</h2>
+          </div>
+          <p class="section-desc">Interactive 3D visualizations, full-stack institutional platforms, and front-end event systems shipped from Dhaka.</p>
         </div>
 
-        <!-- SECTION: FOOTER -->
-        <footer class="footer">
-            <div class="contact-header">
-                <div class="contact-header-tag">GET IN TOUCH</div>
-                <h2>CONTACT <span style="color: var(--accent);">TERMINAL</span></h2>
+        <div class="work-list" id="work-list"></div>
+        <div class="recognition-grid reveal" id="recognition-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── LEADERSHIP ── -->
+    <section class="section" id="leadership">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">02 · Leadership</div>
+            <h2 class="section-title">Directing teams, media, and campus units.</h2>
+          </div>
+          <p class="section-desc">Progressive executive responsibility across technology clubs, scouting, humanitarian operations, and student discipline.</p>
+        </div>
+
+        <div class="leader-grid reveal" id="leader-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── HONORS ── -->
+    <section class="section" id="honors">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">03 · Honors</div>
+            <h2 class="section-title">National competitions &amp; recognitions.</h2>
+          </div>
+          <p class="section-desc">A filterable archive of placements spanning web engineering, design, writing, science olympiads, and diplomacy.</p>
+        </div>
+
+        <div class="honors-controls reveal">
+          <div class="filter-tabs" role="group" aria-label="Filter honors by category" id="honors-filters"></div>
+          <div class="honors-count" id="honors-count"></div>
+        </div>
+
+        <div class="honors-ledger reveal" id="honors-ledger"></div>
+      </div>
+    </section>
+
+    <!-- ── SYSTEMS (RADAR + SHELL) ── -->
+    <section class="section" id="systems">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">04 · Systems &amp; Stack</div>
+            <h2 class="section-title">Capabilities &amp; interactive dossier.</h2>
+          </div>
+          <p class="section-desc">Inspect proficiency across frontend, shaders, and deployment — or query the shell directly to switch the live hero shader.</p>
+        </div>
+
+        <div class="systems-grid reveal">
+          <div class="panel">
+            <div class="panel-header">
+              <span><strong>PROFICIENCY MATRIX</strong></span>
+              <span>6 axes</span>
             </div>
-            <form class="contact-form" id="contact-form">
-                <div class="term-window">
-                    <div class="term-header">
-                        <div class="term-dots">
-                            <span class="term-dot term-dot--red"></span>
-                            <span class="term-dot term-dot--yellow"></span>
-                            <span class="term-dot term-dot--green"></span>
-                        </div>
-                        <span class="term-title">CONTACT</span>
-                    </div>
-                    <div class="term-body">
-                        <div class="term-command">$ contact --send</div>
-
-                        <div class="term-field">
-                            <span class="term-field-prompt">NAME</span>
-                            <input type="text" id="cf-name" placeholder="your name" required autocomplete="name">
-                        </div>
-                        <div class="term-field">
-                            <span class="term-field-prompt">EMAIL</span>
-                            <input type="email" id="cf-email" placeholder="your@email.com" required autocomplete="email">
-                        </div>
-                        <div class="term-field">
-                            <span class="term-field-prompt">MESSAGE</span>
-                            <textarea id="cf-message" placeholder="what's on your mind?" required></textarea>
-                        </div>
-
-                        <button type="submit" class="term-send" id="contact-submit">$ SEND →</button>
-                        <div class="term-status" id="contact-status"></div>
-                    </div>
+            <div class="panel-body">
+              <div class="radar-layout">
+                <div class="radar-stage">
+                  <svg id="radar-chart" aria-label="Skill proficiency radar chart"></svg>
                 </div>
-            </form>
-            <div class="footer-social" style="display: flex; gap: 2rem; margin-top: 2rem;">
-                <a href="https://saqinnoor.dpdns.org/github" target="_blank" class="magnetic tag"
-                    style="background: transparent;">GITHUB</a>
-                <a href="https://saqinnoor.dpdns.org/instagram" target="_blank" class="magnetic tag"
-                    style="background: transparent;">INSTAGRAM</a>
-                <a href="https://saqinnoor.dpdns.org/facebook" target="_blank" class="magnetic tag"
-                    style="background: transparent;">FACEBOOK</a>
-                <a href="https://saqinnoor.dpdns.org/x" target="_blank" class="magnetic tag"
-                    style="background: transparent;">X</a>
-                <a href="mailto:contact@saqin.is-a.dev" class="magnetic tag"
-                    style="background: transparent;">EMAIL</a>
+                <div class="radar-bars" id="radar-bars"></div>
+              </div>
             </div>
-            <div style="margin-top: 6rem; font-size: 0.7rem; color: var(--line);">
-                &copy; 2026 SAQIN NOOR.
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span><strong>SAQIN@DHK</strong> · INTERACTIVE SHELL</span>
+              <span>bash</span>
             </div>
-        </footer>
-
-    </main>
-
-    <!-- SECTION: SCRIPTS -->
-    <script type="module">
-        import gsap from 'gsap';
-        import ScrollTrigger from 'gsap/ScrollTrigger';
-        import Lenis from 'lenis';
-        import * as THREE from 'three';
-        import { 
-            createIcons, 
-            Telescope, 
-            BookOpen, 
-            Mountain, 
-            Briefcase, 
-            Languages, 
-            Camera, 
-            Feather, 
-            MessageSquare, 
-            Landmark,
-            Code,
-            PenTool,
-            NotebookPen,
-            Image
-        } from 'lucide';
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        createIcons({
-            icons: {
-                Telescope,
-                BookOpen,
-                Mountain,
-                Briefcase,
-                Languages,
-                Camera,
-                Feather,
-                MessageSquare,
-                Landmark,
-                Code,
-                PenTool,
-                NotebookPen,
-                Image
-            }
-        });
-
-        const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-
-        const cursor = document.querySelector('.cursor');
-        let mouseX = 0, mouseY = 0;
-        const isTouch = window.matchMedia("(hover: none)").matches;
-
-        if (!isTouch) {
-            window.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-                gsap.to(cursor, { x: mouseX, y: mouseY, duration: 0.1 });
-            });
-
-            document.querySelectorAll('a, .magnetic').forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
-            });
-        }
-
-        const counter = { val: 0 };
-        const counterEl = document.querySelector('.loader-counter');
-        const statusEl = document.querySelector('.loader-status');
-
-        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&";
-
-        let scrambleInterval = null;
-
-        function scrambleText(element, finalString) {
-            if (scrambleInterval) clearInterval(scrambleInterval);
-            
-            let iterations = 0;
-            scrambleInterval = setInterval(() => {
-                element.innerText = finalString
-                    .split("")
-                    .map((letter, index) => {
-                        if (index < iterations) return finalString[index];
-                        return chars[Math.floor(Math.random() * 26)];
-                    })
-                    .join("");
-
-                if (iterations >= finalString.length) {
-                    clearInterval(scrambleInterval);
-                    scrambleInterval = null;
-                }
-                iterations += 1 / 2;
-            }, 30);
-        }
-
-        const tl = gsap.timeline();
-
-        gsap.to('.loader-grid', {
-            y: "20%", rotateX: 50, scale: 1.5,
-            duration: 3, ease: "none", repeat: -1, yoyo: true
-        });
-
-        let lastStatusStage = '';
-
-        tl.to(counter, {
-            val: 100,
-            duration: 3.5,
-            ease: "power4.inOut",
-            onUpdate: () => {
-                const val = Math.floor(counter.val);
-                counterEl.innerText = val.toString().padStart(2, '0');
-
-                if (val >= 98 && lastStatusStage !== 'granted') {
-                    scrambleText(statusEl, "ACCESS GRANTED");
-                    lastStatusStage = 'granted';
-                } else if (val >= 75 && val < 98 && lastStatusStage !== 'uplink') {
-                    scrambleText(statusEl, "ESTABLISHING UPLINK...");
-                    lastStatusStage = 'uplink';
-                } else if (val >= 40 && val < 75 && lastStatusStage !== 'assets') {
-                    scrambleText(statusEl, "OPTIMIZING ASSETS...");
-                    lastStatusStage = 'assets';
-                } else if (val >= 15 && val < 40 && lastStatusStage !== 'core') {
-                    scrambleText(statusEl, "LOADING CORE...");
-                    lastStatusStage = 'core';
-                }
-            }
-        });
-
-        tl.to('.loader-line', { width: '100vw', duration: 3, ease: "expo.out" }, '<');
-
-        tl.to('.loader-content', {
-            filter: "blur(20px)",
-            opacity: 0,
-            scale: 0.9,
-            duration: 0.5,
-            ease: "power2.in"
-        });
-
-        tl.to('.acid-loader', {
-            yPercent: -100,
-            duration: 1.2,
-            ease: "power4.inOut",
-        });
-
-        tl.set('.hero-content, .hero-bg-text', { autoAlpha: 1 });
-
-        tl.fromTo('.hero-bg-text',
-            { scale: 1.5, opacity: 0 },
-            { scale: 1, opacity: 0.4, duration: 1.5, ease: "power4.out" },
-            "-=0.6"
-        );
-
-        tl.fromTo('.reveal-text',
-            { y: "110%" },
-            { y: "0%", duration: 1.2, stagger: 0.1, ease: "power4.out" },
-            "-=1.2"
-        );
-
-        tl.fromTo('.reveal-bio',
-            { y: 30, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.05, duration: 1, ease: "power2.out" },
-            "-=0.8"
-        );
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        gsap.to('.hero-bg-text', {
-            yPercent: -30,
-            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
-        });
-
-        const vaultStack = document.querySelector('.vault-stack-container');
-        const galleryOverlay = document.querySelector('.gallery-overlay');
-        const galleryScrollContainer = document.querySelector('.gallery-scroll-container');
-        const galleryClose = document.querySelector('.gallery-close');
-
-        vaultStack.addEventListener('click', () => {
-            if (galleryScrollContainer) {
-                galleryScrollContainer.scrollTop = 0;
-            }
-            
-            // Toggle display, trigger reflow, then apply transition active class
-            galleryOverlay.style.display = 'flex';
-            galleryOverlay.offsetHeight; 
-            galleryOverlay.classList.add('active');
-            
-            lenis.stop(); 
-            setTimeout(() => {
-                document.querySelectorAll('.gallery-item').forEach(item => {
-                    item.classList.add('visible');
-                });
-            }, 50); 
-        });
-
-        galleryOverlay.addEventListener('click', (e) => {
-            if (e.target.closest('.gallery-item')) return;
-            
-            galleryOverlay.classList.remove('active');
-            lenis.start(); 
-            document.querySelectorAll('.gallery-item').forEach(item => {
-                item.classList.remove('visible');
-            });
-            
-            // Wait for opacity transition before setting display: none
-            setTimeout(() => {
-                galleryOverlay.style.display = 'none';
-            }, 500);
-        });
-
-        gsap.utils.toArray('.persona-title').forEach(title => {
-            gsap.from(title, {
-                opacity: 0, y: 30,
-                scrollTrigger: { trigger: title, start: "top 80%", toggleActions: "play none none reverse" }
-            });
-        });
-
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.dim-link');
-
-        function highlightNav() {
-            let scrollY = window.scrollY;
-            sections.forEach(current => {
-                const sectionHeight = current.offsetHeight;
-                const sectionTop = current.offsetTop - 100;
-                const sectionId = current.getAttribute('id');
-
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href').includes(sectionId)) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }
-
-        window.addEventListener('scroll', highlightNav);
-
-        navLinks.forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                lenis.scrollTo(targetId);
-            });
-        });
-
-        document.querySelectorAll('.gallery-grid img').forEach(img => {
-            img.addEventListener('load', () => {
-                img.classList.add('loaded');
-            });
-            if (img.complete) {
-                img.classList.add('loaded');
-            }
-        });
-
-        (function initDottedSurface() {
-            const container = document.getElementById('dotted-surface');
-            if (!container) return;
-
-            const SEPARATION = 110, AMOUNTX = 55, AMOUNTY = 65;
-
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 10000);
-            camera.position.set(0, 280, 900);
-
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setClearColor(0x000000, 0);
-            container.appendChild(renderer.domElement);
-
-            const geometry = new THREE.BufferGeometry();
-            const positions = [];
-            const colors = [];
-
-            for (let ix = 0; ix < AMOUNTX; ix++) {
-                for (let iy = 0; iy < AMOUNTY; iy++) {
-                    positions.push(
-                        ix * SEPARATION - (AMOUNTX * SEPARATION) / 2,
-                        0,
-                        iy * SEPARATION - (AMOUNTY * SEPARATION) / 2
-                    );
-                    colors.push(0.22, 0.22, 0.22);
-                }
-            }
-
-            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-            geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
-            const material = new THREE.ShaderMaterial({
-                uniforms: {
-                    uTime: { value: 0.0 }
-                },
-                vertexShader: `
-                    varying vec3 vColor;
-                    uniform float uTime;
-                    void main() {
-                        vColor = color;
-                        // Reconstruct grid ix and iy coordinates mathematically
-                        float ix = (position.x + 3025.0) / 110.0;
-                        float iy = (position.z + 3575.0) / 110.0;
-                        
-                        // Calculate wave displacement directly in parallel on the GPU
-                        float newY = sin((ix + uTime) * 0.3) * 50.0 + sin((iy + uTime) * 0.5) * 50.0;
-                        vec3 displaced = vec3(position.x, newY, position.z);
-                        
-                        vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
-                        gl_Position = projectionMatrix * mvPosition;
-                        
-                        // Perspective point-size attenuation based on camera distance
-                        gl_PointSize = 6.0 * (1000.0 / -mvPosition.z);
-                    }
-                `,
-                fragmentShader: `
-                    varying vec3 vColor;
-                    void main() {
-                        // High-end pixel discard mask for perfect anti-aliased circular points
-                        vec2 temp = gl_PointCoord - vec2(0.5);
-                        if (dot(temp, temp) > 0.25) discard;
-                        gl_FragColor = vec4(vColor, 0.55);
-                    }
-                `,
-                transparent: true,
-                depthWrite: false,
-                vertexColors: true
-            });
-
-            const points = new THREE.Points(geometry, material);
-            scene.add(points);
-
-            let count = 0;
-
-            function animateDots() {
-                requestAnimationFrame(animateDots);
-                material.uniforms.uTime.value = count;
-                renderer.render(scene, camera);
-                count += 0.03;
-            }
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-
-            animateDots();
-
-            setTimeout(() => { container.style.opacity = '1'; }, 4500);
-        })();
-
-        // Skill Radar Chart
-        const radarData = [
-            { label: 'FRONTEND', value: 85, angle: -90, sub: 'JS / HTML / CSS' },
-            { label: '3D & VISUAL', value: 75, angle: -30, sub: 'Three.js / WebGL / GSAP' },
-            { label: 'BACKEND', value: 60, angle: 30, sub: 'Python' },
-            { label: 'DEPLOY', value: 70, angle: 90, sub: 'Vercel' },
-            { label: 'TOOLS', value: 80, angle: 150, sub: 'Git / Vite / Lenis' },
-            { label: 'DESIGN', value: 65, angle: 210, sub: 'UI/UX / Lucide' },
-        ];
-        const RADIUS = 175;
-
-        function polarToCartesian(angle, radius) {
-            const rad = (angle * Math.PI) / 180;
-            return { x: radius * Math.cos(rad), y: radius * Math.sin(rad) };
-        }
-
-        function buildRadar() {
-            const svg = document.getElementById('radar-chart');
-            if (!svg) return;
-
-            const ns = 'http://www.w3.org/2000/svg';
-
-            [0.2, 0.4, 0.6, 0.8, 1.0].forEach(level => {
-                const pts = radarData.map(d => {
-                    const p = polarToCartesian(d.angle, RADIUS * level);
-                    return `${p.x},${p.y}`;
-                }).join(' ');
-                const poly = document.createElementNS(ns, 'polygon');
-                poly.setAttribute('points', pts);
-                poly.classList.add(level === 1.0 ? 'radar-grid' : 'radar-grid--accent');
-                svg.appendChild(poly);
-            });
-
-            const container = svg.parentElement;
-            const overlay = document.createElement('div');
-            overlay.className = 'radar-overlay';
-            container.appendChild(overlay);
-
-            radarData.forEach(d => {
-                const p = polarToCartesian(d.angle, RADIUS);
-                const line = document.createElementNS(ns, 'line');
-                line.setAttribute('x1', '0'); line.setAttribute('y1', '0');
-                line.setAttribute('x2', p.x); line.setAttribute('y2', p.y);
-                line.classList.add('radar-axis');
-                svg.appendChild(line);
-
-                const dot = document.createElementNS(ns, 'circle');
-                dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
-                dot.setAttribute('r', '5');
-                dot.setAttribute('opacity', '0');
-                dot.classList.add('radar-dot');
-                dot.id = `r-dot-${d.label.toLowerCase().replace(/[^a-z]/g, '')}`;
-                svg.appendChild(dot);
-
-                // HTML overlay label
-                const isLeft = d.angle > 90 && d.angle < 270;
-                let lo = polarToCartesian(d.angle, RADIUS + 36);
-                const labelEl = document.createElement('div');
-                labelEl.className = 'radar-overlay-label' + (isLeft ? ' val-left' : d.angle === -90 || d.angle === 90 ? '' : ' val-right');
-                labelEl.style.left = `${((lo.x + 220) / 440) * 100}%`;
-                labelEl.style.top = `${((lo.y + 220) / 440) * 100}%`;
-                const valSpan = document.createElement('span');
-                valSpan.className = 'val';
-                valSpan.textContent = '0';
-                valSpan.id = `r-val-${d.label.toLowerCase().replace(/[^a-z]/g, '')}`;
-                const nameSpan = document.createElement('span');
-                nameSpan.className = 'name';
-                nameSpan.textContent = d.label;
-                const subSpan = document.createElement('span');
-                subSpan.className = 'sub';
-                subSpan.textContent = d.sub;
-                labelEl.appendChild(valSpan);
-                labelEl.appendChild(nameSpan);
-                labelEl.appendChild(subSpan);
-                overlay.appendChild(labelEl);
-            });
-
-            const dataPoly = document.createElementNS(ns, 'polygon');
-            dataPoly.classList.add('radar-data');
-            dataPoly.setAttribute('points', radarData.map(() => '0,0').join(' '));
-            dataPoly.setAttribute('opacity', '0');
-            dataPoly.id = 'radar-data-poly';
-            svg.appendChild(dataPoly);
-
-            // Detail bars
-            const detail = document.getElementById('radar-detail');
-            radarData.forEach(d => {
-                const row = document.createElement('div');
-                row.className = 'radar-bar-row';
-
-                const lbl = document.createElement('span');
-                lbl.className = 'radar-bar-label';
-                lbl.textContent = d.label;
-
-                const track = document.createElement('div');
-                track.className = 'radar-bar-track';
-                const fill = document.createElement('div');
-                fill.className = 'radar-bar-fill';
-                fill.dataset.value = d.value;
-                track.appendChild(fill);
-
-                const val = document.createElement('span');
-                val.className = 'radar-bar-val';
-                val.textContent = '0';
-                val.dataset.target = d.value;
-
-                row.appendChild(lbl);
-                row.appendChild(track);
-                row.appendChild(val);
-                detail.appendChild(row);
-            });
-
-            // Animate on scroll
-            const proxy = { p: 0 };
-            gsap.to(proxy, {
-                p: 1,
-                duration: 1.4,
-                ease: 'power3.inOut',
-                scrollTrigger: {
-                    trigger: '.radar-section',
-                    start: 'top 75%',
-                    toggleActions: 'play none none reverse'
-                },
-                onUpdate: () => {
-                    const t = proxy.p;
-                    const pts = radarData.map(d => {
-                        const p = polarToCartesian(d.angle, RADIUS * (d.value / 100) * t);
-                        return `${p.x},${p.y}`;
-                    }).join(' ');
-                    dataPoly.setAttribute('points', pts);
-                    dataPoly.setAttribute('opacity', t > 0 ? '1' : '0');
-
-                    radarData.forEach(d => {
-                        const key = d.label.toLowerCase().replace(/[^a-z]/g, '');
-                        const dot = document.getElementById(`r-dot-${key}`);
-                        const val = document.getElementById(`r-val-${key}`);
-                        const p = polarToCartesian(d.angle, RADIUS * (d.value / 100) * t);
-                        dot.setAttribute('cx', p.x);
-                        dot.setAttribute('cy', p.y);
-                        dot.setAttribute('opacity', t > 0.3 ? '1' : '0');
-                        if (val) {
-                            val.textContent = Math.round(d.value * t);
-                        }
-                        const label = val && val.parentElement;
-                        if (label) {
-                            label.style.opacity = Math.min(1, Math.max(0, (t - 0.35) * 4));
-                        }
-                    });
-                },
-                onStart: () => {
-                    document.querySelectorAll('.radar-bar-fill').forEach((bar, i) => {
-                        setTimeout(() => {
-                            bar.style.width = `${bar.dataset.value}%`;
-                        }, 200 + i * 80);
-                    });
-                    document.querySelectorAll('.radar-bar-val').forEach((v, i) => {
-                        const target = parseInt(v.dataset.target);
-                        gsap.to({ val: 0 }, {
-                            val: target,
-                            duration: 0.8,
-                            delay: 0.3 + i * 0.08,
-                            ease: 'power2.out',
-                            onUpdate: function () {
-                                v.textContent = Math.round(this.targets()[0].val);
-                            }
-                        });
-                    });
-                }
-            });
-        }
-
-        buildRadar();
-
-        // Terminal
-        const terminalOutput = document.getElementById('terminal-output');
-        const terminalInput = document.getElementById('terminal-input');
-        let isTyping = false;
-        let typeQueue = [];
-
-        const termCommands = {
-            help: {
-                desc: 'Available commands',
-                out: `about       Who am I\nskills      Skills & technologies\nprojects    Featured projects\ncontact     How to reach me\nclear       Clear the terminal\n\nType <a href="#" class="terminal-link" data-cmd="help">help</a> for available commands`
-            },
-            about: {
-                desc: 'About me',
-                out: `SAQIN NOOR — ISC—27\nStudent at Ideal School & College, Dhaka.\nDeveloper. Leader. Achiever.\nBuilding interactive experiences with code.`
-            },
-            skills: {
-                desc: 'Skills & technologies',
-                out: `  Languages:     JavaScript, Python, TypeScript, Rust, C++, Kotlin, HTML, CSS\n  Frameworks:    Three.js, GSAP, Express.js, Tailwind CSS\n  Databases:     MongoDB, PostgreSQL, Firebase\n  Tools:         Vite, Git, Vercel, Docker, Figma, Lenis, Lucide\n  Concepts:      WebGL, 3D Graphics, REST APIs, CI/CD, UI/UX`
-            },
-            projects: {
-                desc: 'Featured projects',
-                out: `[1] The Nervous System of the Earth\n    — 3D subsea cable viz (Three.js)\n    → <a href="https://nsoe-project.vercel.app" target="_blank" class="terminal-link">nsoe-project.vercel.app</a>\n    ★ 3rd IAIT National IT Fest 2026 — Web Development Champion\n    ☆ INIT 6.0 — Web Design Runners Up\n[2] IAIT Website\n    — Official IAIT site with accounts, backend and admin panel\n    → <a href="https://iaitorg.info" target="_blank" class="terminal-link">iaitorg.info</a>\n[3] 6th NELC Homepage\n    — Event portal for national fest\n    → <a href="https://6thnelc.vercel.app" target="_blank" class="terminal-link">6thnelc.vercel.app</a>\n[4] IELC Official Site\n    — Modern redesign for institutional presence\n    → <a href="https://ielc-homepage.vercel.app" target="_blank" class="terminal-link">ielc-homepage.vercel.app</a>`
-            },
-            contact: {
-                desc: 'Contact information',
-                out: `Email:   <a href="mailto:contact@saqin.is-a.dev" class="terminal-link">contact@saqin.is-a.dev</a>\nGitHub:  <a href="https://github.com/SaqinNoor" target="_blank" class="terminal-link">github.com/SaqinNoor</a>\nStatus:  Open for collaboration`
-            }
-        };
-
-        function typeText(element, text, speed = 15) {
-            return new Promise(resolve => {
-                let i = 0;
-                element.textContent = '';
-                function type() {
-                    if (i < text.length) {
-                        element.textContent += text[i];
-                        i++;
-                        setTimeout(type, speed);
-                    } else {
-                        resolve();
-                    }
-                }
-                type();
-            });
-        }
-
-        function addLine(html, className = '') {
-            const line = document.createElement('div');
-            line.className = `terminal-line ${className}`;
-            line.innerHTML = html;
-            terminalOutput.appendChild(line);
-            terminalOutput.scrollTop = terminalOutput.scrollHeight;
-            return line;
-        }
-
-        async function processCommand(cmd) {
-            const trimmed = cmd.trim().toLowerCase();
-            if (!trimmed) return;
-
-            addLine(`<span class="terminal-prompt">saqin:~$</span> ${cmd}`, 'terminal-line--prompt');
-
-            if (trimmed === 'clear') {
-                terminalOutput.innerHTML = '';
-                return;
-            }
-
-            const command = termCommands[trimmed];
-            if (command) {
-                if (trimmed === 'skills') {
-                    [
-                        { label: 'Languages:', items: 'JavaScript, Python, TypeScript, Rust, C++, Kotlin, HTML, CSS' },
-                        { label: 'Frameworks:', items: 'Three.js, GSAP, Express.js, Tailwind CSS' },
-                        { label: 'Databases:', items: 'MongoDB, PostgreSQL, Firebase' },
-                        { label: 'Tools:', items: 'Vite, Git, Vercel, Docker, Figma, Lenis, Lucide' },
-                        { label: 'Concepts:', items: 'WebGL, 3D Graphics, REST APIs, CI/CD, UI/UX' },
-                    ].forEach(s => addLine(
-                        `<span class="terminal-skill-label">${s.label}</span><span class="terminal-skill-items">${s.items}</span>`,
-                        'terminal-line--skill'
-                    ));
-                } else {
-                    addLine(command.out, 'terminal-line--output');
-                }
-            } else {
-                addLine(`  Command not found: ${trimmed}`, 'terminal-line--dim');
-                addLine(`  Type <a href="#" class="terminal-link" data-cmd="help">help</a> for available commands`, 'terminal-line--dim');
-            }
-        }
-
-        async function runDemo() {
-            isTyping = true;
-            const lines = [
-                { text: 'saqin:~$ greet', cls: 'terminal-line--prompt', html: true },
-                { text: 'Welcome. I\'m Saqin Noor.', cls: 'terminal-line--output' },
-                { text: '', cls: '' },
-                { text: 'saqin:~$ skills', cls: 'terminal-line--prompt', html: true },
-                { text: '<span class="terminal-skill-label">Languages:</span><span class="terminal-skill-items">JavaScript, Python, TypeScript, Rust, C++, Kotlin, HTML, CSS</span>', cls: 'terminal-line--skill', html: true },
-                { text: '<span class="terminal-skill-label">Frameworks:</span><span class="terminal-skill-items">Three.js, GSAP, Express.js, Tailwind CSS</span>', cls: 'terminal-line--skill', html: true },
-                { text: '<span class="terminal-skill-label">Databases:</span><span class="terminal-skill-items">MongoDB, PostgreSQL, Firebase</span>', cls: 'terminal-line--skill', html: true },
-                { text: '<span class="terminal-skill-label">Tools:</span><span class="terminal-skill-items">Vite, Git, Vercel, Docker, Figma, Lenis, Lucide</span>', cls: 'terminal-line--skill', html: true },
-                { text: '<span class="terminal-skill-label">Concepts:</span><span class="terminal-skill-items">WebGL, 3D Graphics, REST APIs, CI/CD, UI/UX</span>', cls: 'terminal-line--skill', html: true },
-                { text: '', cls: '' },
-                { text: 'saqin:~$ status', cls: 'terminal-line--prompt', html: true },
-                { text: 'Status: Open for collaboration', cls: 'terminal-line--accent' },
-                { text: 'Type <a href="#" class="terminal-link" data-cmd="help">help</a> for available commands', cls: 'terminal-line--dim', html: true },
-            ];
-
-            for (const line of lines) {
-                if (line.html) {
-                    addLine(line.text, line.cls);
-                } else if (line.text) {
-                    const el = addLine('', line.cls);
-                    await typeText(el, line.text);
-                } else {
-                    addLine('');
-                }
-                await new Promise(r => setTimeout(r, 120));
-            }
-            isTyping = false;
-            terminalInput.disabled = false;
-            terminalInput.focus();
-        }
-
-        // Terminal entrance animation
-        gsap.fromTo('.terminal', {
-            opacity: 0,
-            y: 40,
-            scale: 0.97
-        }, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 1,
-            ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.terminal-section',
-                start: 'top 80%',
-                toggleActions: 'play none none reverse'
-            }
-        });
-
-        // Contact terminal entrance animation (same as terminal)
-        gsap.fromTo('.contact-header', {
-            opacity: 0,
-            y: 20
-        }, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.footer',
-                start: 'top 85%',
-                toggleActions: 'play none none reverse'
-            }
-        });
-
-        gsap.fromTo('.contact-form .term-window', {
-            opacity: 0,
-            y: 40,
-            scale: 0.97
-        }, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 1,
-            ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.footer',
-                start: 'top 80%',
-                toggleActions: 'play none none reverse'
-            }
-        });
-
-        // Contact typeout reveal (1-1 with terminal)
-        const contactCommandEl = document.querySelector('.contact-form .term-command');
-        const contactFieldRows = document.querySelectorAll('.contact-form .term-field');
-        const contactSubmitEl = document.getElementById('contact-submit');
-        let contactTyping = false;
-
-        // initial hidden state for typeout (prevent flash) - no slide, just hidden
-        if (contactCommandEl) contactCommandEl.textContent = '';
-        contactFieldRows.forEach(row => {
-            const promptEl = row.querySelector('.term-field-prompt');
-            if (promptEl) promptEl.textContent = '';
-            row.style.opacity = '0';
-        });
-        if (contactSubmitEl) contactSubmitEl.style.opacity = '0';
-
-        async function runContactDemo() {
-            if (contactTyping) return;
-            contactTyping = true;
-            const origCommand = '$ contact --send';
-            const origPrompts = ['NAME', 'EMAIL', 'MESSAGE'];
-            // type command (same speed 15 as terminal)
-            await typeText(contactCommandEl, origCommand, 15);
-            await new Promise(r => setTimeout(r, 120));
-            // reveal fields one by one with prompt typeout (no fade/slide, same as terminal)
-            for (let i = 0; i < contactFieldRows.length; i++) {
-                const row = contactFieldRows[i];
-                const promptEl = row.querySelector('.term-field-prompt');
-                const orig = origPrompts[i];
-                row.style.opacity = '1';
-                if (promptEl) {
-                    await typeText(promptEl, orig, 15);
-                }
-                await new Promise(r => setTimeout(r, 120));
-            }
-            if (contactSubmitEl) {
-                contactSubmitEl.style.opacity = '1';
-            }
-            contactTyping = false;
-        }
-
-        const footerSection = document.querySelector('.footer');
-        if (footerSection) {
-            const contactObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !footerSection.dataset.contactTriggered) {
-                        footerSection.dataset.contactTriggered = 'true';
-                        runContactDemo();
-                    }
-                });
-            }, { threshold: 0.3 });
-            contactObserver.observe(footerSection);
-        }
-
-        // Start terminal demo when section scrolls into view
-        const termSection = document.querySelector('.terminal-section');
-        if (termSection) {
-            const termObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !termSection.dataset.triggered) {
-                        termSection.dataset.triggered = 'true';
-                        runDemo();
-                    }
-                });
-            }, { threshold: 0.3 });
-            termObserver.observe(termSection);
-        }
-
-        terminalInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !isTyping) {
-                const cmd = terminalInput.value;
-                terminalInput.value = '';
-                processCommand(cmd);
-            }
-        });
-
-        // Click handler for terminal links
-        terminalOutput.addEventListener('click', (e) => {
-            const link = e.target.closest('.terminal-link');
-            if (!link) return;
-            const cmd = link.dataset.cmd;
-            if (cmd) {
-                e.preventDefault();
-                terminalInput.value = '';
-                processCommand(cmd);
-            }
-        });
-
-        // GitHub Activity Feed
-        const githubFeed = document.getElementById('github-feed');
-        const ghStatsEl = document.getElementById('gh-stats');
-        const ghLangsEl = document.getElementById('gh-languages');
-        const ghTopEl = document.getElementById('gh-toprepos');
-        let ghPage = 1;
-        let ghHasMore = true;
-        let ghLoading = false;
-
-        function timeAgo(dateStr) {
-            const now = Date.now();
-            const then = new Date(dateStr).getTime();
-            const sec = Math.floor((now - then) / 1000);
-            if (sec < 60) return 'just now';
-            const min = Math.floor(sec / 60);
-            if (min < 60) return `${min}m ago`;
-            const hr = Math.floor(min / 60);
-            if (hr < 24) return `${hr}h ago`;
-            const days = Math.floor(hr / 24);
-            if (days < 30) return `${days}d ago`;
-            const months = Math.floor(days / 30);
-            if (months < 12) return `${months}mo ago`;
-            return `${Math.floor(months / 12)}y ago`;
-        }
-
-        function ghEsc(s) {
-            return String(s == null ? '' : s)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        // Feed items are built from sources that keep working despite the
-        // Events API being empty for this account: the Search API (PRs,
-        // issues) and per-repo commit history (pushes).
-        function feedItemFromSearchPr(it) {
-            const repo = (it.repository_url || '').replace('https://api.github.com/repos/', '');
-            return {
-                id: `pr-${it.id}`,
-                type: 'PullRequestEvent',
-                repo,
-                url: it.html_url,
-                timestamp: it.created_at,
-                payload: {
-                    action: it.state === 'closed' ? 'closed' : 'opened',
-                    number: it.number,
-                    title: it.title,
-                    url: it.html_url,
-                    merged: !!(it.pull_request && it.pull_request.merged_at),
-                },
-            };
-        }
-
-        function feedItemFromSearchIssue(it) {
-            const repo = (it.repository_url || '').replace('https://api.github.com/repos/', '');
-            return {
-                id: `issue-${it.id}`,
-                type: 'IssuesEvent',
-                repo,
-                url: it.html_url,
-                timestamp: it.created_at,
-                payload: {
-                    action: it.state === 'closed' ? 'closed' : 'opened',
-                    number: it.number,
-                    title: it.title,
-                    url: it.html_url,
-                },
-            };
-        }
-
-        function feedItemFromCommit(c, repoFullName) {
-            return {
-                id: `commit-${c.sha}`,
-                type: 'CommitEvent',
-                repo: repoFullName,
-                url: `https://github.com/${repoFullName}`,
-                timestamp: c.commit.author.date,
-                payload: {
-                    message: (c.commit.message || '').split('\n')[0],
-                    url: c.html_url,
-                    sha: (c.sha || '').slice(0, 7),
-                },
-            };
-        }
-
-        function mergeFeed(items) {
-            return items
-                .filter(ev => ev && ev.timestamp)
-                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-                .slice(0, 60);
-        }
-
-        function ghEventIcon(type) {
-            switch (type) {
-                case 'PushEvent': return 'push';
-                case 'WatchEvent': return 'star';
-                case 'ForkEvent': return 'fork';
-                case 'PullRequestEvent': return 'pr';
-                case 'CommitEvent': return 'push';
-                case 'IssuesEvent': return 'issue';
-                default: return 'push';
-            }
-        }
-
-        function ghBadgeText(type, payload) {
-            switch (type) {
-                case 'PushEvent': return `PUSH${payload.branch ? ` (${payload.branch})` : ''}`;
-                case 'WatchEvent': return 'STAR';
-                case 'ForkEvent': return 'FORK';
-                case 'PullRequestEvent': return payload.merged ? 'MERGE' : payload.action === 'closed' ? 'CLOSED' : 'PR';
-                case 'CommitEvent': return 'COMMIT';
-                case 'IssuesEvent': return payload.action === 'opened' ? 'OPEN' : 'CLOSED';
-                case 'CreateEvent': return `CREATE ${(payload.refType || '').toUpperCase()}`;
-                case 'DeleteEvent': return `DELETE ${(payload.refType || '').toUpperCase()}`;
-                case 'ReleaseEvent': return 'RELEASE';
-                case 'PublicEvent': return 'PUBLIC';
-                default: return type.replace('Event', '').toUpperCase();
-            }
-        }
-
-        function ghMessage(type, payload) {
-            switch (type) {
-                case 'PushEvent': {
-                    if (payload.full && payload.commits.length > 0) {
-                        const msgs = payload.commits.map(c => c.message);
-                        return msgs[0] + (msgs.length > 1 ? ` (+${payload.count - 1} more)` : '');
-                    }
-                    const pieces = [];
-                    if (payload.branch) pieces.push(payload.branch);
-                    if (payload.head) pieces.push(payload.head);
-                    if (payload.count > 0) pieces.push(`${payload.count} commit${payload.count > 1 ? 's' : ''}`);
-                    return pieces.length > 0 ? pieces.join(' @ ') : 'Pushed';
-                }
-                case 'WatchEvent': return 'Starred this repository';
-                case 'ForkEvent': return `Forked → <a href="${ghEsc(payload.forkUrl || '#')}" target="_blank">copy</a>`;
-                case 'PullRequestEvent': {
-                    const status = payload.merged ? 'Merged' : payload.action === 'closed' ? 'Closed' : 'Opened';
-                    const label = ghEsc(payload.title || (payload.number ? `PR #${payload.number}` : '(no title)'));
-                    return `${status}: <a href="${ghEsc(payload.url || '#')}" target="_blank">${label}</a>`;
-                }
-                case 'IssuesEvent': {
-                    const action = payload.action === 'opened' ? 'Opened' : 'Closed';
-                    const label = ghEsc(payload.title || (payload.number ? `Issue #${payload.number}` : '(no title)'));
-                    return `${action}: <a href="${ghEsc(payload.url || '#')}" target="_blank">${label}</a>`;
-                }
-                case 'CommitEvent': {
-                    const label = ghEsc(payload.message || payload.sha || 'commit');
-                    return `<a href="${ghEsc(payload.url || '#')}" target="_blank">${label}</a>`;
-                }
-                case 'CreateEvent': return `Created ${payload.refType || ''}${payload.ref ? ` — ${payload.ref}` : ''}`;
-                case 'DeleteEvent': return `Deleted ${payload.refType || ''}${payload.ref ? ` — ${payload.ref}` : ''}`;
-                case 'ReleaseEvent': return `Released ${payload.tag || ''}`;
-                case 'MemberEvent': return `Member ${payload.action || ''}: ${payload.member || ''}`;
-                case 'PublicEvent': return 'Made repository public';
-                default: return type;
-            }
-        }
-
-        function renderGHEvent(ev) {
-            const icon = ghEventIcon(ev.type);
-            const badge = ghBadgeText(ev.type, ev.payload);
-            const message = ghMessage(ev.type, ev.payload);
-
-            const el = document.createElement('div');
-            el.className = 'github-event';
-
-            el.innerHTML = `
-                <div class="github-event-dot ${icon}"></div>
-                <div class="github-event-body">
-                    <div class="github-event-top">
-                        <span class="github-event-badge ${icon}">${badge}</span>
-                        <span class="github-event-repo">${ev.repo}</span>
-                    </div>
-                    <div class="github-event-message">${message}</div>
-                    <div class="github-event-meta">
-                        <span class="github-event-time">${timeAgo(ev.timestamp)}</span>
-                        ${ev.payload.branch ? `<span class="github-event-branch">${ev.payload.branch}</span>` : ''}
-                    </div>
-                    ${ev.type === 'PushEvent' && ev.payload.commits && ev.payload.commits.length > 1 ? (() => {
-                        const extra = ev.payload.commits.slice(1);
-                        const shown = extra.length;
-                        const remaining = Math.max(0, ev.payload.count - shown - 1);
-                        return `
-                        <ul class="github-commit-list">
-                            ${extra.map(c => `
-                                <li class="github-commit-item"><a href="${c.url}" target="_blank">${c.message}</a></li>
-                            `).join('')}
-                        </ul>
-                        ${remaining > 0 ? `<div class="github-commit-more">… and ${remaining} more commit${remaining > 1 ? 's' : ''}</div>` : ''}
-                        `;
-                    })() : ''}
-                </div>
-            `;
-
-            return el;
-        }
-
-        function ghSetState(type, msg) {
-            githubFeed.innerHTML = '';
-            if (type === 'loading') {
-                githubFeed.innerHTML = `<div class="github-loading"><span class="blink">█</span> ${msg || 'FETCHING ACTIVITY...'}</div>`;
-            } else if (type === 'error') {
-                githubFeed.innerHTML = `
-                    <div class="github-error">
-                        <div>${msg || 'FAILED TO FETCH ACTIVITY'}</div>
-                        <button onclick="window._ghRetry()">RETRY</button>
-                    </div>
-                `;
-            } else if (type === 'empty') {
-                githubFeed.innerHTML = `<div class="github-empty">${msg || 'NO RECENT ACTIVITY'}</div>`;
-            }
-        }
-
-        const langColors = {
-            JavaScript: '#f1e05a', Python: '#3572A5', HTML: '#e34c26',
-            CSS: '#563d7c', Rust: '#dea584', TypeScript: '#3178c6',
-            Java: '#b07219', Go: '#00ADD8', Ruby: '#701516',
-            PHP: '#4F5D95', C: '#555555', 'C++': '#f34b7d',
-            Swift: '#ffac45', Kotlin: '#A97BFF', Dart: '#00B4AB',
-        };
-
-        function renderStats(stats) {
-            if (!stats) return;
-            ghStatsEl.innerHTML = [
-                { num: stats.totalRepos, label: 'REPOSITORIES' },
-                { num: stats.totalStars, label: 'STARS' },
-                { num: stats.languageCount, label: 'LANGUAGES' },
-            ].map(s => `
-                <div class="gh-stat-card">
-                    <div class="gh-stat-label">${s.label}</div>
-                    <div class="gh-stat-number">${s.num}</div>
-                </div>
-            `).join('');
-        }
-
-        function renderLanguages(languages) {
-            if (!languages || languages.length === 0) {
-                ghLangsEl.innerHTML += '<div style="color:#555;font-size:0.75rem;text-align:center;padding:1rem 0;">NO DATA</div>';
-                return;
-            }
-            ghLangsEl.innerHTML += languages.map(l => `
-                <div class="gh-lang-row">
-                    <span class="gh-lang-name">${l.name}</span>
-                    <div class="gh-lang-bar-track">
-                        <div class="gh-lang-bar-fill" style="width:${l.pct}%;background:${langColors[l.name] || '#CCFF00'}"></div>
-                    </div>
-                    <span class="gh-lang-count">${l.count}</span>
-                </div>
-            `).join('');
-        }
-
-        function renderTopRepos(repos) {
-            if (!repos || repos.length === 0) {
-                ghTopEl.innerHTML += '<div style="color:#555;font-size:0.75rem;text-align:center;padding:1rem 0;">NO DATA</div>';
-                return;
-            }
-            ghTopEl.innerHTML += repos.map((r, i) => `
-                <div class="gh-repo-item">
-                    <span class="gh-repo-rank ${i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : ''}">#${i + 1}</span>
-                    <span class="gh-repo-lang-dot" style="background:${langColors[r.language] || '#555'}"></span>
-                    <span class="gh-repo-name"><a href="${r.url}" target="_blank">${r.name}</a></span>
-                    <span class="gh-repo-stars">★ ${r.stars}</span>
-                </div>
-            `).join('');
-        }
-
-        async function fetchGithubFull() {
-            try {
-                const res = await fetch('/api/github?scope=full');
-                if (res.ok) return await res.json();
-            } catch {
-                // fall through
-            }
-
-            const cacheKey = 'gh_dashboard_cache';
-            const cached = sessionStorage.getItem(cacheKey);
-            if (cached) {
-                try { return JSON.parse(cached); } catch { /* ignore */ }
-            }
-
-            try {
-                const ghHeaders = { headers: { 'User-Agent': 'portfolio/1.0' } };
-                const since = new Date(Date.now() - 90 * 86400000).toISOString();
-
-                const reposRes = await fetch('https://api.github.com/users/SaqinNoor/repos?per_page=100&sort=pushed', ghHeaders);
-
-                if (!reposRes.ok) {
-                    const status = reposRes.status;
-                    const text = await reposRes.text().catch(() => '');
-                    // If previously cached data exists on a rate-limit, serve it stale
-                    if (status === 403 || status === 429) {
-                        const stale = sessionStorage.getItem(cacheKey);
-                        if (stale) return JSON.parse(stale);
-                    }
-                    throw new Error(`Repos API: HTTP ${status}${text ? ' — ' + text.slice(0, 80) : ''}`);
-                }
-
-                const repos = await reposRes.json();
-
-                const commitRepos = repos.filter(r => !r.fork && !r.archived).slice(0, 4);
-                const [prsRes, issuesRes, ...commitResList] = await Promise.all([
-                    fetch('https://api.github.com/search/issues?q=author:SaqinNoor+type:pr&sort=created&order=desc&per_page=30', ghHeaders),
-                    fetch('https://api.github.com/search/issues?q=author:SaqinNoor+type:issue&sort=created&order=desc&per_page=30', ghHeaders),
-                    ...commitRepos.map(r => fetch(`https://api.github.com/repos/${r.full_name}/commits?author=SaqinNoor&per_page=15&since=${since}`, ghHeaders)),
-                ]);
-
-                if (!prsRes.ok || !issuesRes.ok) {
-                    const bad = prsRes.ok ? issuesRes : prsRes;
-                    const status = bad.status;
-                    const text = await bad.text().catch(() => '');
-                    throw new Error(`Search API: HTTP ${status}${text ? ' — ' + text.slice(0, 80) : ''}`);
-                }
-
-                const [prs, issues, ...commitLists] = await Promise.all([
-                    prsRes.json(), issuesRes.json(),
-                    ...commitResList.map(r => r.ok ? r.json() : []),
-                ]);
-
-                const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-                const totalForks = repos.reduce((s, r) => s + (r.forks_count || 0), 0);
-
-                const langMap = {};
-                repos.forEach(r => {
-                    if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
-                });
-                const totalLangRepos = Object.values(langMap).reduce((a, b) => a + b, 0);
-                const languages = Object.entries(langMap)
-                    .map(([name, count]) => ({ name, count, pct: Math.round((count / totalLangRepos) * 100) }))
-                    .sort((a, b) => b.count - a.count);
-
-                const topRepos = repos
-                    .filter(r => !r.fork)
-                    .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
-                    .slice(0, 5)
-                    .map(r => ({ name: r.name, stars: r.stargazers_count || 0, forks: r.forks_count || 0, language: r.language, url: r.html_url }));
-
-                const items = [
-                    ...(prs.items || []).map(feedItemFromSearchPr),
-                    ...(issues.items || []).map(feedItemFromSearchIssue),
-                ];
-                commitResList.forEach((_, i) => {
-                    const repoFullName = commitRepos[i].full_name;
-                    (Array.isArray(commitLists[i]) ? commitLists[i] : []).forEach(c => {
-                        if (c && c.commit && c.commit.author && c.commit.author.date) {
-                            items.push(feedItemFromCommit(c, repoFullName));
-                        }
-                    });
-                });
-
-                const result = {
-                    stats: { totalRepos: repos.length, totalStars, totalForks, languageCount: languages.length },
-                    languages,
-                    topRepos,
-                    events: mergeFeed(items),
-                    hasMore: false,
-                };
-
-                try { sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch { /* ignore */ }
-
-                return result;
-            } catch (err) {
-                ghSetState('error', `FAILED TO FETCH: ${err.message}`);
-                return null;
-            }
-        }
-
-        async function loadGithubDashboard() {
-            const data = await fetchGithubFull();
-            if (!data) return;
-
-            ghStatsEl.innerHTML = '';
-            ghLangsEl.innerHTML = '';
-            ghTopEl.innerHTML = '';
-            githubFeed.innerHTML = '';
-
-            renderStats(data.stats);
-            renderLanguages(data.languages);
-            renderTopRepos(data.topRepos);
-            ghHasMore = data.hasMore;
-
-            data.events.forEach(ev => {
-                githubFeed.appendChild(renderGHEvent(ev));
-            });
-
-            if (ghHasMore) {
-                const wrap = document.createElement('div');
-                wrap.className = 'github-load-more-wrap';
-                wrap.innerHTML = `<button class="github-load-more" id="gh-load-more">LOAD MORE</button>`;
-                githubFeed.appendChild(wrap);
-                document.getElementById('gh-load-more').addEventListener('click', (e) => {
-                    const btn = e.currentTarget;
-                    btn.textContent = '...';
-                    btn.disabled = true;
-                    btn.classList.add('loading');
-                    ghPage++;
-                    loadGithubEvents(ghPage);
-                });
-            }
-        }
-
-        async function fetchGithubEvents(page) {
-            if (ghLoading) return;
-            ghLoading = true;
-
-            const perPage = 15;
-
-            try {
-                const res = await fetch(`/api/github?page=${page}&per_page=${perPage}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    return data;
-                }
-            } catch {
-                // fall through
-            }
-
-            try {
-                const url = `https://api.github.com/users/SaqinNoor/events/public?page=${page}&per_page=${perPage}`;
-                const res = await fetch(url, {
-                    headers: { 'User-Agent': 'portfolio-github-feed/1.0' },
-                });
-                if (!res.ok) throw new Error(`GitHub API: HTTP ${res.status}`);
-                const raw = await res.json();
-                const events = raw.map(normalizeEvent);
-                const hasMore = raw.length === perPage;
-                return { events, page, hasMore };
-            } catch (err) {
-                return null;
-            } finally {
-                ghLoading = false;
-            }
-        }
-
-        async function loadGithubEvents(page) {
-            const data = await fetchGithubEvents(page);
-            if (!data || !data.events) return;
-
-            ghHasMore = data.hasMore;
-
-            const loadMoreWrap = githubFeed.querySelector('.github-load-more-wrap');
-            if (loadMoreWrap) loadMoreWrap.remove();
-
-            data.events.forEach(ev => {
-                githubFeed.appendChild(renderGHEvent(ev));
-            });
-
-            if (ghHasMore) {
-                const wrap = document.createElement('div');
-                wrap.className = 'github-load-more-wrap';
-                wrap.innerHTML = `<button class="github-load-more" id="gh-load-more">LOAD MORE</button>`;
-                githubFeed.appendChild(wrap);
-                document.getElementById('gh-load-more').addEventListener('click', (e) => {
-                    const btn = e.currentTarget;
-                    btn.textContent = '...';
-                    btn.disabled = true;
-                    btn.classList.add('loading');
-                    ghPage++;
-                    loadGithubEvents(ghPage);
-                });
-            }
-        }
-
-        window._ghRetry = function() {
-            ghPage = 1;
-            ghHasMore = true;
-            githubFeed.innerHTML = '<div class="github-loading"><span class="blink">█</span> FETCHING ACTIVITY...</div>';
-            loadGithubDashboard();
-        };
-
-        // GitHub section entrance + trigger
-        const ghSection = document.querySelector('.github-section');
-        if (ghSection) {
-            const ghTl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: '.github-section',
-                    start: 'top 80%',
-                    toggleActions: 'play none none reverse',
-                }
-            });
-
-            ghTl.fromTo('.gh-stats', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
-            ghTl.fromTo('.gh-panel', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.2');
-            ghTl.fromTo('.github-feed', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.2');
-
-            const ghObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !ghSection.dataset.triggered) {
-                        ghSection.dataset.triggered = 'true';
-                        loadGithubDashboard();
-                    }
-                });
-            }, { threshold: 0.3 });
-            ghObserver.observe(ghSection);
-        }
-
-        const contactForm = document.getElementById('contact-form');
-        const contactSubmit = document.getElementById('contact-submit');
-        const contactStatus = document.getElementById('contact-status');
-
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            contactSubmit.classList.add('loading');
-            contactSubmit.innerHTML = '$ SEND → <span style="opacity:0.5">…</span>';
-            contactStatus.textContent = '';
-            contactStatus.className = 'term-status';
-
-            const data = {
-                name: document.getElementById('cf-name').value.trim(),
-                email: document.getElementById('cf-email').value.trim(),
-                message: document.getElementById('cf-message').value.trim(),
-            };
-
-            try {
-                const res = await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data),
-                });
-                const body = await res.json();
-
-                if (!res.ok) {
-                    throw new Error(body.error || 'Failed to send');
-                }
-
-                contactStatus.textContent = '/msg sent ✔';
-                contactStatus.className = 'term-status success';
-
-            } catch (err) {
-                contactStatus.textContent = '! error: ' + err.message;
-                contactStatus.className = 'term-status error';
-            } finally {
-                contactSubmit.classList.remove('loading');
-                contactSubmit.innerHTML = '$ SEND →';
-            }
-        });
-    </script>
+            <div class="terminal-body">
+              <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+              <div class="term-prompt-row">
+                <label for="terminal-input" class="term-prompt-label">saqin@dhk:~$</label>
+                <input type="text" id="terminal-input" class="term-input" placeholder="type help" autocomplete="off" spellcheck="false" />
+              </div>
+            </div>
+            <div class="term-suggestions" id="terminal-suggestions">
+              <button type="button" class="term-chip-btn" data-cmd="help">help</button>
+              <button type="button" class="term-chip-btn" data-cmd="skills">skills</button>
+              <button type="button" class="term-chip-btn" data-cmd="projects">projects</button>
+              <button type="button" class="term-chip-btn" data-cmd="awards">awards</button>
+              <button type="button" class="term-chip-btn" data-cmd="shader matrix">shader matrix</button>
+              <button type="button" class="term-chip-btn" data-cmd="shader dither">shader dither</button>
+              <button type="button" class="term-chip-btn" data-cmd="clear">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GITHUB TELEMETRY ── -->
+    <section class="section" id="telemetry">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">05 · Telemetry</div>
+            <h2 class="section-title">Open-source activity &amp; repositories.</h2>
+          </div>
+          <p class="section-desc">Live snapshot from <a href="https://github.com/SaqinNoor" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/SaqinNoor</a> — repos, language share, and recent commits.</p>
+        </div>
+
+        <div class="gh-kpi-row reveal" id="gh-kpis">
+          <div class="gh-kpi"><span class="gh-kpi-label">Repositories</span><div class="skeleton" style="width:56px;height:28px"></div></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total stars</span><div class="skeleton" style="width:56px;height:28px"></div></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total forks</span><div class="skeleton" style="width:56px;height:28px"></div></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Languages</span><div class="skeleton" style="width:56px;height:28px"></div></div>
+        </div>
+
+        <div class="gh-matrix-wrap reveal">
+          <div class="gh-matrix" id="gh-matrix" aria-label="56-day activity pulse dot matrix"></div>
+        </div>
+
+        <div class="gh-split reveal">
+          <div class="panel">
+            <div class="panel-header"><span><strong>LANGUAGES</strong></span><span>by repo count</span></div>
+            <div class="panel-body" id="gh-languages">
+              <div class="skeleton" style="width:82%;margin-block-end:0.75rem"></div>
+              <div class="skeleton" style="width:64%;margin-block-end:0.75rem"></div>
+              <div class="skeleton" style="width:52%"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><span><strong>TOP REPOSITORIES</strong></span><span>sorted by stars</span></div>
+            <div class="panel-body" id="gh-repos">
+              <div class="skeleton" style="width:76%;margin-block-end:0.75rem"></div>
+              <div class="skeleton" style="width:68%;margin-block-end:0.75rem"></div>
+              <div class="skeleton" style="width:58%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gh-feed-list reveal" id="gh-feed">
+          <div class="gh-state">Waiting for telemetry stream…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THE LENS (SONY DSC-W110 OPTICAL SHADER ARCHIVE) ── -->
+    <section class="section" id="lens">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="section-head reveal">
+          <div>
+            <div class="section-meta">06 · Optical Archive</div>
+            <h2 class="section-title">Sony DSC-W110.</h2>
+          </div>
+          <p class="section-desc">Street frames from Dhaka processed in real time through monochrome halftone, dot-matrix, and Bayer dither passes. Hover to scan full color.</p>
+        </div>
+
+        <div class="lens-toolbar reveal">
+          <div class="lens-spec">
+            <span>Sensor <strong>CCD 7.2 MP</strong></span>
+            <span>Frames <strong>11</strong></span>
+            <span>Location <strong>Dhaka</strong></span>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Archive rendering mode">
+            <button type="button" class="filter-tab is-active" data-lens-mode="halftone" aria-pressed="true">Halftone</button>
+            <button type="button" class="filter-tab" data-lens-mode="matrix" aria-pressed="false">Matrix</button>
+            <button type="button" class="filter-tab" data-lens-mode="dither" aria-pressed="false">Dither</button>
+            <button type="button" class="filter-tab" data-lens-mode="optical" aria-pressed="false">Optical</button>
+          </div>
+        </div>
+
+        <div class="lens-grid reveal" id="lens-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="section" id="contact">
+      <div class="shell">
+        <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+        <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div>
+              <div class="section-meta">07 · Contact</div>
+              <h2 class="section-title">Start a conversation.</h2>
+              <p style="color: var(--text-secondary); margin-block-start: 1rem; max-inline-size: 40ch; line-height: 1.55;">
+                Available for front-end collaborations, creative web experiments, and institutional builds.
+              </p>
+            </div>
+
+            <button type="button" class="contact-email-box" id="copy-email-btn" aria-label="Copy email address contact@saqin.is-a.dev">
+              <span data-copy-label>contact@saqin.is-a.dev</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+
+            <div class="social-links" id="social-links"></div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" type="text" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" placeholder="Tell me about the project or idea." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" id="contact-submit">Send message</button>
+              <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Saqin Noor · saqin.is-a.dev</span>
+      <span>Dhaka, Bangladesh · 23.7465° N, 90.4152° E</span>
+    </div>
+  </footer>
+
+  <!-- Optical Archive Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photograph viewer">
+    <div class="lightbox-top">
+      <span id="lb-title">Sony DSC-W110</span>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <span id="lb-counter" style="color:var(--text-muted)">01 / 11</span>
+        <button type="button" class="lightbox-nav-btn" id="lb-close" aria-label="Close viewer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <div class="lightbox-media-wrap">
+        <img id="lb-img" alt="" />
+        <canvas id="lb-canvas" style="display:none"></canvas>
+      </div>
+    </div>
+    <div class="lightbox-bottom">
+      <div class="filter-tabs" role="group" aria-label="Lightbox shader mode">
+        <button type="button" class="filter-tab" data-lb-mode="optical" aria-pressed="true">Optical</button>
+        <button type="button" class="filter-tab" data-lb-mode="halftone" aria-pressed="false">Halftone</button>
+        <button type="button" class="filter-tab" data-lb-mode="matrix" aria-pressed="false">Matrix</button>
+        <button type="button" class="filter-tab" data-lb-mode="dither" aria-pressed="false">Dither</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="lightbox-nav-btn" id="lb-prev" aria-label="Previous photograph">←</button>
+        <button type="button" class="lightbox-nav-btn" id="lb-next" aria-label="Next photograph">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
