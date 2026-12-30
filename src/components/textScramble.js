@@ -1,4 +1,4 @@
-const GLYPHS = '01/+*=-_#▓▒░\\';
+const GLYPHS = '01/+*=-_#\\';
 
 export function scrambleText(el, finalText, { duration = 840 } = {}) {
   if (!el) return;

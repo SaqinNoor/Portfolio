@@ -577,10 +577,10 @@
 }
 
 .hero-title {
-  font-size: clamp(3rem, 8.8vw, 7.6rem);
+  font-size: clamp(2.65rem, 8.8vw, 7.6rem);
   font-weight: 500;
   letter-spacing: -0.052em;
-  line-height: 0.94;
+  line-height: 0.96;
   color: var(--text-strong);
   max-inline-size: 16ch;
 }
@@ -654,15 +654,33 @@
   }
 }
 
-.hero-title-row--muted > span {
-  color: oklch(68% none 0);
-  font-variant-ligatures: none;
-  display: inline-block;
-  will-change: transform;
-  transition: color 220ms var(--ease-out), text-shadow 220ms var(--ease-out);
+/* Freeze subtitle bounding box on mobile & desktop so glyph swaps NEVER shift layout */
+.scramble-slot {
+  position: relative;
+  display: inline-grid;
+  align-items: start;
+  inline-size: 100%;
 }
 
-.hero-title-row--muted > span.is-glitching {
+.scramble-reserve {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scramble-live {
+  position: absolute;
+  inset: 0;
+  color: oklch(68% none 0);
+  font-variant-ligatures: none;
+  will-change: transform;
+  transition: color 220ms var(--ease-out), text-shadow 220ms var(--ease-out);
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.scramble-live.is-glitching {
   color: var(--text-strong);
   text-shadow: -3px 0 oklch(100% none 0 / 0.38), 3px 0 oklch(100% none 0 / 0.28), 0 0 18px oklch(100% none 0 / 0.16);
 }
