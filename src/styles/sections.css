@@ -1956,6 +1956,16 @@
   white-space: nowrap;
 }
 
+#lb-counter {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-top > div {
+  flex-shrink: 0;
+}
+
 .lb-hint-kbd {
   display: none;
 }
