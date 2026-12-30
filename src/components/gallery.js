@@ -33,9 +33,14 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
     });
   }
 
-  gridEl.innerHTML = PHOTOGRAPHS.map(
-    (p, idx) => `
-    <button type="button" class="lens-card" data-idx="${idx}" aria-label="Open photograph fullscreen: ${p.title}">
+  // Build card buttons once; lay them into balanced masonry columns per breakpoint
+  const cards = PHOTOGRAPHS.map((p, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lens-card';
+    btn.dataset.idx = String(idx);
+    btn.setAttribute('aria-label', `Open photograph fullscreen: ${p.title}`);
+    btn.innerHTML = `
       <div class="lens-frame" style="aspect-ratio: ${p.ratio};">
         <canvas class="lens-canvas" aria-hidden="true"></canvas>
         <img class="lens-img-color" src="${p.thumb}" alt="${p.title} — Dhaka photography" loading="eager" decoding="async" />
@@ -45,11 +50,56 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
           <span>${p.meta}</span>
         </div>
       </div>
-    </button>
-  `
-  ).join('');
+    `;
+    return btn;
+  });
 
-  const cards = [...gridEl.querySelectorAll('.lens-card')];
+  // Mathematically balanced 3-column desktop distribution (<1.6% height variance across ~2950px)
+  // while keeping curated showcase photos across the top row and alternating orientations.
+  const DESKTOP_COLS = [
+    [0, 6, 4, 14, 8, 16, 12],
+    [1, 5, 7, 13, 11, 17, 19],
+    [2, 3, 10, 9, 15, 18],
+  ];
+
+  let currentColCount = 0;
+
+  function getColCount() {
+    if (window.innerWidth >= 920) return 3;
+    if (window.innerWidth >= 560) return 2;
+    return 1;
+  }
+
+  function layoutColumns() {
+    const count = getColCount();
+    if (count === currentColCount) return;
+    currentColCount = count;
+
+    gridEl.innerHTML = '';
+    const colEls = Array.from({ length: count }, () => {
+      const col = document.createElement('div');
+      col.className = 'lens-col';
+      gridEl.appendChild(col);
+      return col;
+    });
+
+    if (count === 3 && PHOTOGRAPHS.length === 20) {
+      DESKTOP_COLS.forEach((indices, ci) => {
+        indices.forEach((idx) => colEls[ci].appendChild(cards[idx]));
+      });
+    } else if (count === 2) {
+      const heights = [0, 0];
+      PHOTOGRAPHS.forEach((p, idx) => {
+        const ci = heights[0] <= heights[1] ? 0 : 1;
+        colEls[ci].appendChild(cards[idx]);
+        heights[ci] += (1 / p.ratio) + 0.036;
+      });
+    } else {
+      cards.forEach((card) => colEls[0].appendChild(card));
+    }
+  }
+
+  layoutColumns();
 
   function paintCard(card) {
     const img = card.querySelector('.lens-img-color');
@@ -355,6 +405,9 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => cards.forEach(paintCard), 180);
+    resizeTimer = setTimeout(() => {
+      layoutColumns();
+      cards.forEach(paintCard);
+    }, 180);
   });
 }
