@@ -1,4 +1,9 @@
+# robots.txt for https://saqin.is-a.dev
+# Public portfolio pages are open to all crawlers.
+# Serverless API routes are not indexable content.
+
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://saqin.is-a.dev/sitemap.xml

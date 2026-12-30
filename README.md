@@ -49,7 +49,8 @@ Portfolio/
 ├── public/
 │   ├── favicon.{svg,ico,png}   # Regenerated Dither Prism multi-resolution icons
 │   ├── og-image.png            # 1200×630 procedural Bayer 8×8 + Dither Prism social preview
-│   └── robots.txt              # Search indexing rules & sitemap pointer
+│   ├── robots.txt              # Crawler rules (API excluded) & sitemap pointer
+│   └── sitemap.xml             # Committed sitemap mirror; refreshed in dist on build
 ├── Photographs/                # 20 curated full-res WebP frames + 500px thumbnails
 └── src/
     ├── main.js                 # App bootstrap, Lenis/GSAP reveals, clock, nav spy & reticle loop
@@ -99,7 +100,7 @@ GITHUB_TOKEN=...    # raises GitHub API rate limit for /api/github
 
 ### `04` · SEO & Indexing
 - Canonical `https://saqin.is-a.dev/` with 301 redirect from `saqinnoor.vercel.app`.
-- Validated JSON-LD `@graph` (`Person`, `WebSite`, `ProfilePage`), Open Graph `profile` metadata, Twitter `summary_large_image`, `robots.txt`, and auto-dated image `sitemap.xml`.
+- Validated JSON-LD `@graph` (`Person`, `WebSite`, `ProfilePage`), Open Graph `profile` metadata, Twitter `summary_large_image`, `robots.txt`, and a last-modified image `sitemap.xml` (derived from git history on build).
 - Full semantic `<noscript>` fallback containing biography, projects, leadership, and contact links.
 
 ---
