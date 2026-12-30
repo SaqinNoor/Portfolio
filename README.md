@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://saqin.is-a.dev">
-    <img src="public/og-image.png" alt="Saqin Noor — Frontend & WebGL" width="100%" />
+    <img src="public/og-image.png" alt="Saqin Noor · Frontend & WebGL" width="100%" />
   </a>
 </div>
 
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  Sterile monochrome portfolio inspired by <strong>Vercel</strong> precision and <strong>ctOS</strong> optical interfaces.<br />
-  Engineered with zero frontend frameworks — pure semantic HTML, OKLCH CSS, vanilla ES modules, custom WebGL shaders, and fluid scroll choreography.
+  Sterile monochrome portfolio inspired by <strong>ctOS</strong> optical interfaces.<br />
+  Engineered with zero frontend frameworks: pure semantic HTML, OKLCH CSS, vanilla ES modules, custom WebGL shaders, and fluid scroll choreography.
 </p>
 
 ---
