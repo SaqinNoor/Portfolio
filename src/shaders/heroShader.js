@@ -253,8 +253,8 @@ export function createHeroShader(container, { onModeReady } = {}) {
     uPointer: { value: new THREE.Vector2(0.72, 0.54) },
     uPointerAmt: { value: 0.0 },
     uScroll: { value: 0.0 },
-    uDensity: { value: 1.1 },
-    uMode: { value: 0.0 },
+    uDensity: { value: 1.7 },
+    uMode: { value: 2.0 },
   };
 
   const geometry = new THREE.PlaneGeometry(2, 2);
@@ -272,7 +272,7 @@ export function createHeroShader(container, { onModeReady } = {}) {
   const targetPointer = new THREE.Vector2(0.72, 0.54);
   let targetPointerAmt = 0;
   let isVisible = true;
-  let targetMode = 0;
+  let targetMode = 2;
 
   const timer = new THREE.Timer();
   timer.connect(document);
@@ -348,7 +348,7 @@ export function createHeroShader(container, { onModeReady } = {}) {
       if (prefersReduced || !isVisible) renderer.render(scene, camera);
     },
     setDensity(val) {
-      uniforms.uDensity.value = Math.max(0.5, Math.min(1.8, Number(val) || 1.1));
+      uniforms.uDensity.value = Math.max(0.5, Math.min(1.8, Number(val) || 1.7));
       if (prefersReduced || !isVisible) renderer.render(scene, camera);
     },
     dispose() {

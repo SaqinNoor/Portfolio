@@ -31,8 +31,9 @@ import {
   HONORS,
 } from './data/portfolio.js';
 import { createHeroShader } from './shaders/heroShader.js';
+import { createLoaderShader } from './shaders/loaderShader.js';
 import { initSignalStrip } from './shaders/halftoneCanvas.js';
-import { scrambleText } from './components/textScramble.js';
+import { scrambleText, startPeriodicGlitch } from './components/textScramble.js';
 import { initRadarChart } from './components/radarChart.js';
 import { initTerminal } from './components/terminal.js';
 import { initGithubTelemetry } from './components/githubTelemetry.js';
@@ -302,12 +303,17 @@ function initHeaderAndNav() {
 
 function initReticle() {
   if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const dot = document.getElementById('reticle-dot');
   const reticle = document.getElementById('reticle');
   const coords = document.getElementById('reticle-coords');
-  if (!reticle || !coords) return;
+  if (!dot || !reticle || !coords) return;
 
-  let tx = -100, ty = -100, cx = -100, cy = -100;
+  let tx = -120, ty = -120;
+  let dx = -120, dy = -120;
+  let rx = -120, ry = -120;
+  let lx = -120, ly = -120;
   let visible = false;
+  let lastTime = performance.now();
 
   window.addEventListener(
     'pointermove',
@@ -316,56 +322,92 @@ function initReticle() {
       ty = e.clientY;
       if (!visible) {
         visible = true;
+        dx = rx = lx = tx;
+        dy = ry = ly = ty;
+        dot.classList.add('is-visible');
         reticle.classList.add('is-visible');
         coords.classList.add('is-visible');
       }
       coords.textContent = `${String(Math.round(tx)).padStart(4, '0')} · ${String(Math.round(ty)).padStart(4, '0')}`;
-      const interactive = e.target.closest('a, button, input, textarea, [role="button"]');
-      reticle.classList.toggle('is-active', Boolean(interactive));
+      const isText = Boolean(e.target.closest('input:not([type="range"]), textarea'));
+      const isInteractive = !isText && Boolean(e.target.closest('a, button, [role="button"], .radar-bar-item'));
+      reticle.classList.toggle('is-text', isText);
+      reticle.classList.toggle('is-active', isInteractive);
     },
     { passive: true }
   );
 
+  window.addEventListener('pointerdown', () => reticle.classList.add('is-pressed'), { passive: true });
+  window.addEventListener('pointerup', () => reticle.classList.remove('is-pressed'), { passive: true });
+
   document.addEventListener('pointerleave', () => {
     visible = false;
+    dot.classList.remove('is-visible');
     reticle.classList.remove('is-visible');
     coords.classList.remove('is-visible');
   });
 
-  function loop() {
-    cx += (tx - cx) * 0.22;
-    cy += (ty - cy) * 0.22;
-    reticle.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    coords.style.transform = `translate3d(${cx}px, ${cy + 16}px, 0)`;
+  function loop(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    // Frame-rate independent silky exponential smoothing
+    const kDot = 1 - Math.exp(-32 * dt);
+    const kRing = 1 - Math.exp(-8.2 * dt);
+    const kLabel = 1 - Math.exp(-6.2 * dt);
+
+    dx += (tx - dx) * kDot;
+    dy += (ty - dy) * kDot;
+    rx += (tx - rx) * kRing;
+    ry += (ty - ry) * kRing;
+    lx += (tx - lx) * kLabel;
+    ly += (ty - ly) * kLabel;
+
+    dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    reticle.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+    coords.style.transform = `translate3d(${lx.toFixed(2)}px, ${(ly + 18).toFixed(2)}px, 0)`;
+
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 }
 
 function initReveals() {
-  if (prefersReduced) return;
-  gsap.utils.toArray('.reveal').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: 18 },
-      {
-        opacity: 1,
+  const targets = gsap.utils.toArray('.reveal').filter((el) => !el.parentElement?.closest('.reveal'));
+  if (prefersReduced) {
+    gsap.set(targets, { autoAlpha: 1, y: 0 });
+    return;
+  }
+
+  // Set initial hidden state strictly through GSAP (zero competing CSS transforms)
+  gsap.set(targets, { autoAlpha: 0, y: 22, force3D: true });
+
+  ScrollTrigger.batch(targets, {
+    start: 'top 90%',
+    once: true,
+    onEnter: (batch) => {
+      gsap.to(batch, {
+        autoAlpha: 1,
         y: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      }
-    );
+        duration: 0.92,
+        stagger: 0.08,
+        ease: 'expo.out',
+        force3D: true,
+        overwrite: 'auto',
+      });
+    },
   });
+
+  // Refresh trigger measurements after fonts and images settle
+  document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
 function runBootSequence(onComplete) {
   const overlay = document.getElementById('boot-overlay');
+  const canvasWrap = document.getElementById('loader-canvas');
+  const inner = overlay?.querySelector('.boot-inner');
+  const corners = overlay?.querySelectorAll('.boot-corner');
   const bar = document.getElementById('boot-bar');
   const pct = document.getElementById('boot-pct');
   const status = document.getElementById('boot-status');
@@ -376,29 +418,89 @@ function runBootSequence(onComplete) {
     return;
   }
 
-  const prog = { n: 0 };
+  const glLoader = createLoaderShader(canvasWrap);
+  if (glLoader && canvasWrap) {
+    canvasWrap.classList.add('is-gl');
+  }
+
+  const state = { progress: 0, dissolve: 0 };
   const tl = gsap.timeline({
     onComplete: () => {
+      glLoader?.dispose();
       overlay.classList.add('is-done');
-      onComplete?.();
     },
   });
 
-  tl.to(prog, {
-    n: 100,
-    duration: 0.68,
-    ease: 'power2.inOut',
+  // Trigger hero reveal partway through the GPU iris dissolve for seamless handoff
+  let revealed = false;
+
+  tl.to(state, {
+    progress: 0.32,
+    duration: 0.95,
+    ease: 'power2.out',
     onUpdate: () => {
-      const v = Math.round(prog.n);
-      if (pct) pct.textContent = `${String(v).padStart(2, '0')}%`;
-      if (bar) bar.style.transform = `scaleX(${prog.n / 100})`;
-      if (status && v > 70) status.textContent = 'ONLINE';
+      const v = Math.round(state.progress * 100);
+      glLoader?.setProgress(state.progress);
+      if (pct) pct.textContent = `${String(v).padStart(3, '0')}%`;
+      if (bar) bar.style.transform = `scaleX(${state.progress})`;
+      if (status) status.textContent = 'INIT';
     },
-  }).to(overlay, {
-    clipPath: 'inset(0 0 100% 0)',
-    duration: 0.52,
-    ease: 'power4.inOut',
-  });
+  })
+    .to(state, {
+      progress: 0.70,
+      duration: 1.25,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const v = Math.round(state.progress * 100);
+        glLoader?.setProgress(state.progress);
+        if (pct) pct.textContent = `${String(v).padStart(3, '0')}%`;
+        if (bar) bar.style.transform = `scaleX(${state.progress})`;
+        if (status) status.textContent = v < 54 ? 'SYNC' : 'MESH';
+      },
+    })
+    .to(state, {
+      progress: 1,
+      duration: 1.05,
+      ease: 'expo.out',
+      onUpdate: () => {
+        const v = Math.round(state.progress * 100);
+        glLoader?.setProgress(state.progress);
+        if (pct) pct.textContent = `${String(v).padStart(3, '0')}%`;
+        if (bar) bar.style.transform = `scaleX(${state.progress})`;
+        if (status) status.textContent = v < 96 ? 'CALIBRATING' : 'ONLINE';
+      },
+    })
+    .to(
+      [inner, ...(corners || [])],
+      {
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.45,
+        ease: 'power3.inOut',
+      },
+      '+=0.42'
+    )
+    .to(
+      state,
+      {
+        dissolve: 1,
+        duration: 1.25,
+        ease: 'expo.inOut',
+        onUpdate: () => {
+          glLoader?.setDissolve(state.dissolve);
+          if (!revealed && state.dissolve > 0.36) {
+            revealed = true;
+            onComplete?.();
+          }
+        },
+      },
+      '<0.1'
+    );
+
+  // Fallback if GL context was unavailable
+  if (!glLoader) {
+    tl.to(overlay, { opacity: 0, duration: 0.45, ease: 'power2.out' }, '-=0.5');
+  }
 }
 
 // ── Boot everything ──
@@ -409,14 +511,15 @@ initHeaderAndNav();
 initReticle();
 
 // Smooth scrolling via Lenis (disabled when reduced motion requested)
+let lenisInstance = null;
 if (!prefersReduced) {
-  const lenis = new Lenis({
-    duration: 1.05,
+  lenisInstance = new Lenis({
+    duration: 1.35,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  lenisInstance.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
   // Anchor smooth scroll integration
@@ -427,39 +530,13 @@ if (!prefersReduced) {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: id === '#top' ? 0 : -40 });
+      lenisInstance.scrollTo(target, { offset: id === '#top' ? 0 : -40 });
     });
   });
 }
 
-// Live WebGL hero shader + console controls
-const shader = createHeroShader(document.getElementById('hero-shader'));
-const modeBtns = [...document.querySelectorAll('[data-shader-mode]')];
-const modeReadout = document.getElementById('shader-mode-readout');
-const densityInput = document.getElementById('shader-density');
-const densityVal = document.getElementById('shader-density-val');
-
-const MODE_LABELS = ['MODE 01 / HALFTONE', 'MODE 02 / MATRIX', 'MODE 03 / DITHER'];
-
-function setShaderMode(idx) {
-  shader?.setMode(idx);
-  modeBtns.forEach((b) => {
-    const active = Number(b.dataset.shaderMode) === idx;
-    b.classList.toggle('is-active', active);
-    b.setAttribute('aria-pressed', String(active));
-  });
-  if (modeReadout) modeReadout.textContent = MODE_LABELS[idx] || MODE_LABELS[0];
-}
-
-modeBtns.forEach((btn) => {
-  btn.addEventListener('click', () => setShaderMode(Number(btn.dataset.shaderMode)));
-});
-
-densityInput?.addEventListener('input', () => {
-  const val = Number(densityInput.value);
-  shader?.setDensity(val);
-  if (densityVal) densityVal.textContent = `${val.toFixed(2)}×`;
-});
+// Live WebGL hero shader — locked to ordered Bayer Dither at 1.7x density
+createHeroShader(document.getElementById('hero-shader'));
 
 // Signal divider canvas
 initSignalStrip(document.getElementById('signal-strip-canvas'));
@@ -469,37 +546,45 @@ initRadarChart(document.getElementById('radar-chart'), document.getElementById('
 initTerminal(
   document.getElementById('terminal-output'),
   document.getElementById('terminal-input'),
-  document.getElementById('terminal-suggestions'),
-  {
-    onSetShaderMode: (idx) => setShaderMode(idx),
-  }
+  document.getElementById('terminal-suggestions')
 );
 
 // GitHub telemetry
 initGithubTelemetry(document.getElementById('telemetry'));
 
-// Optical archive gallery + lightbox
+// Optical archive gallery (halftone + hover optical + FLIP zoom lightbox)
 initGallery(
   document.getElementById('lens-grid'),
-  [...document.querySelectorAll('[data-lens-mode]')],
-  document.getElementById('lightbox')
+  document.getElementById('lightbox'),
+  {
+    onLockScroll: (locked) => {
+      if (!lenisInstance) return;
+      if (locked) lenisInstance.stop();
+      else lenisInstance.start();
+    },
+  }
 );
 
 // Contact form + copy button
 initContactForm(document.getElementById('contact-form'), document.getElementById('copy-email-btn'));
 
-// Boot sequence & hero title decode
+// Boot sequence & hero title decode (no clearProps to avoid GPU layer-drop snap)
 runBootSequence(() => {
+  const scrambleEl = document.getElementById('hero-scramble');
   if (!prefersReduced) {
-    gsap.from('.hero-title-row > span', {
-      yPercent: 105,
-      duration: 0.72,
-      stagger: 0.08,
-      ease: 'power4.out',
-      clearProps: 'transform',
-    });
-    scrambleText(document.getElementById('hero-scramble'), 'Frontend & WebGL', { duration: 760 });
+    gsap.fromTo(
+      '.hero-title-row > span',
+      { yPercent: 105 },
+      {
+        yPercent: 0,
+        duration: 1.05,
+        stagger: 0.11,
+        ease: 'expo.out',
+        force3D: true,
+      }
+    );
+    scrambleText(scrambleEl, 'Frontend & WebGL', { duration: 840 });
+    setTimeout(() => startPeriodicGlitch(scrambleEl, 'Frontend & WebGL'), 920);
   }
   initReveals();
-  ScrollTrigger.refresh();
 });

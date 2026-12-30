@@ -57,13 +57,13 @@
   --radius-md: 6px;
   --radius-pill: 999px;
 
-  /* Motion tokens — exact, physical, zero bounce */
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  /* Motion tokens — luxurious, silky deceleration, zero bounce */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-sharp: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 150ms;
-  --dur-mid: 260ms;
-  --dur-panel: 380ms;
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 360ms;
+  --dur-panel: 520ms;
 
   /* Z-index layers */
   --z-shader: 0;

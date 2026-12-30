@@ -7,7 +7,7 @@ function esc(str) {
     .replace(/>/g, '&gt;');
 }
 
-export function initTerminal(outputEl, inputEl, suggestionsEl, { onSetShaderMode } = {}) {
+export function initTerminal(outputEl, inputEl, suggestionsEl) {
   if (!outputEl || !inputEl) return;
 
   const history = [];
@@ -33,7 +33,6 @@ export function initTerminal(outputEl, inputEl, suggestionsEl, { onSetShaderMode
       appendKV('projects', 'Featured builds & URLs');
       appendKV('leadership', 'Executive roles & units');
       appendKV('awards', 'Summary of competition honors');
-      appendKV('shader <m>', 'Switch hero shader: halftone | matrix | dither');
       appendKV('contact', 'Email & GitHub links');
       appendKV('clear', 'Reset output buffer');
     },
@@ -84,19 +83,7 @@ export function initTerminal(outputEl, inputEl, suggestionsEl, { onSetShaderMode
 
     appendLine(`saqin@dhk:~$ ${esc(trimmed)}`, 'term-line--cmd');
 
-    const [cmd, ...args] = trimmed.toLowerCase().split(/\s+/);
-    if (cmd === 'shader' || cmd === 'mode') {
-      const mode = args[0];
-      const map = { halftone: 0, matrix: 1, dither: 2 };
-      if (mode in map && onSetShaderMode) {
-        onSetShaderMode(map[mode], mode);
-        appendLine(`Hero shader switched to: ${mode}`);
-      } else {
-        appendLine('Usage: shader <halftone | matrix | dither>', 'term-line--dim');
-      }
-      return;
-    }
-
+    const [cmd] = trimmed.toLowerCase().split(/\s+/);
     if (COMMANDS[cmd]) {
       COMMANDS[cmd]();
     } else {
@@ -134,7 +121,7 @@ export function initTerminal(outputEl, inputEl, suggestionsEl, { onSetShaderMode
     if (e.key === 'Tab') {
       const val = inputEl.value.trim().toLowerCase();
       if (!val) return;
-      const matches = [...Object.keys(COMMANDS), 'shader'].filter((k) => k.startsWith(val));
+      const matches = Object.keys(COMMANDS).filter((k) => k.startsWith(val));
       if (matches.length === 1) {
         e.preventDefault();
         inputEl.value = matches[0];

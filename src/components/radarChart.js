@@ -155,15 +155,15 @@ export function initRadarChart(svg, barsContainer) {
     const proxy = { t: 0 };
     gsap.to(proxy, {
       t: 1,
-      duration: 0.9,
-      ease: 'power3.out',
+      duration: 1.25,
+      ease: 'expo.out',
       onUpdate: () => applyProgress(proxy.t),
     });
 
     barsContainer.querySelectorAll('.radar-bar-fill').forEach((bar, i) => {
       setTimeout(() => {
         bar.style.width = `${bar.dataset.value}%`;
-      }, 90 + i * 60);
+      }, 100 + i * 75);
     });
 
     barsContainer.querySelectorAll('.radar-bar-val').forEach((valEl, i) => {
@@ -171,9 +171,9 @@ export function initRadarChart(svg, barsContainer) {
       const p = { n: 0 };
       gsap.to(p, {
         n: target,
-        duration: 0.75,
-        delay: 0.08 + i * 0.06,
-        ease: 'power2.out',
+        duration: 1.05,
+        delay: 0.08 + i * 0.075,
+        ease: 'expo.out',
         onUpdate: () => {
           valEl.textContent = String(Math.round(p.n));
         },

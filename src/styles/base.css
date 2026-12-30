@@ -345,59 +345,120 @@ body::before {
   background: oklch(100% none 0 / 0.06);
 }
 
-/* Scroll-reveal initial state gated by JS class so content is visible without JS */
+/* Scroll-reveal handled entirely by GSAP (no competing CSS transform rules) */
 html.js-anim .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  visibility: hidden;
 }
 
-/* Optical crosshair cursor follower (strictly desktop fine-pointer, non-intrusive) */
-.reticle {
+html.js-anim .reveal .reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Custom optical reticle cursor (desktop fine pointer only; native cursor hidden site-wide) */
+.reticle,
+.reticle-dot,
+.reticle-coords {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  [role="button"],
+  .lens-card,
+  .radar-node,
+  .radar-label-text,
+  .radar-bar-item {
+    cursor: none !important;
+  }
+
+  .reticle-dot {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 5px;
+    block-size: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: var(--text-strong);
+    pointer-events: none;
+    z-index: calc(var(--z-cursor) + 1);
+    mix-blend-mode: difference;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .reticle-dot.is-visible {
+    opacity: 1;
+  }
+
   .reticle {
     position: fixed;
     inset-block-start: 0;
     inset-inline-start: 0;
-    inline-size: 28px;
-    block-size: 28px;
+    inline-size: 32px;
+    block-size: 32px;
     pointer-events: none;
     z-index: var(--z-cursor);
     transform: translate3d(-100px, -100px, 0);
-    transition: width var(--dur-mid) var(--ease-sharp),
-                height var(--dur-mid) var(--ease-sharp),
-                opacity var(--dur-fast) var(--ease-out),
-                border-color var(--dur-fast) var(--ease-out);
-    border: 1px solid oklch(100% none 0 / 0.42);
+    margin: -16px 0 0 -16px;
+    border: 1px solid oklch(100% none 0 / 0.48);
     border-radius: 50%;
-    margin: -14px 0 0 -14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     opacity: 0;
     mix-blend-mode: difference;
+    will-change: transform, opacity, width, height, border-radius;
+    transition: width 240ms var(--ease-sharp),
+                height 240ms var(--ease-sharp),
+                margin 240ms var(--ease-sharp),
+                border-radius 240ms var(--ease-sharp),
+                border-color 180ms var(--ease-out),
+                background-color 180ms var(--ease-out),
+                opacity 160ms var(--ease-out);
   }
 
   .reticle.is-visible {
     opacity: 1;
   }
 
-  .reticle::before {
-    content: '';
-    inline-size: 3px;
-    block-size: 3px;
-    border-radius: 50%;
-    background: var(--text-strong);
+  .reticle.is-active {
+    inline-size: 48px;
+    block-size: 48px;
+    margin: -24px 0 0 -24px;
+    border-color: oklch(100% none 0 / 0.92);
+    border-radius: 4px;
+    background-color: oklch(100% none 0 / 0.06);
   }
 
-  .reticle.is-active {
-    inline-size: 46px;
-    block-size: 46px;
-    margin: -23px 0 0 -23px;
+  .reticle.is-text {
+    inline-size: 3px;
+    block-size: 26px;
+    margin: -13px 0 0 -1.5px;
+    border-radius: 1px;
     border-color: oklch(100% none 0 / 0.85);
-    border-radius: 2px;
+    background-color: oklch(100% none 0 / 0.85);
+  }
+
+  .reticle.is-pressed {
+    inline-size: 22px;
+    block-size: 22px;
+    margin: -11px 0 0 -11px;
+    border-color: var(--text-strong);
+  }
+
+  .reticle.is-active.is-pressed {
+    inline-size: 38px;
+    block-size: 38px;
+    margin: -19px 0 0 -19px;
   }
 
   .reticle-coords {
@@ -408,14 +469,16 @@ html.js-anim .reveal {
     z-index: var(--z-cursor);
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    color: oklch(100% none 0 / 0.42);
+    color: oklch(100% none 0 / 0.45);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
     opacity: 0;
-    transition: opacity var(--dur-fast) var(--ease-out);
+    will-change: transform, opacity;
+    transition: opacity 160ms var(--ease-out);
     transform: translate3d(-100px, -100px, 0);
-    padding: 0 0 0 18px;
+    padding: 0 0 0 20px;
     mix-blend-mode: difference;
+    display: block;
   }
 
   .reticle-coords.is-visible {
@@ -436,10 +499,12 @@ html.js-anim .reveal {
 
   html.js-anim .reveal {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
   }
 
   .reticle,
+  .reticle-dot,
   .reticle-coords {
     display: none !important;
   }

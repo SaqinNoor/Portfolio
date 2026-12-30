@@ -165,6 +165,21 @@ export const LEADERSHIP = [
     note: 'Maintaining student discipline, vetting uniforms, and coordinating on-ground responses during school hours and major institutional events.',
     badges: [],
   },
+  {
+    org: '22nd JLRC National Language Fiesta 2026',
+    subtitle: 'Josephite Language and Readers Club',
+    tag: 'Representation',
+    roles: [
+      {
+        period: '2026',
+        title: 'Campus Ambassador',
+        committee: 'Ideal School & College',
+        current: false,
+      },
+    ],
+    note: 'Represented Ideal School & College as Campus Ambassador for the 22nd JLRC (Josephite Language and Readers Club) National Language Fiesta 2026.',
+    badges: [],
+  },
 ];
 
 export const HONORS = [
@@ -176,6 +191,8 @@ export const HONORS = [
   { icon: 'mountain', award: 'Champion', event: '8th Notre Dame National Earth & Space Summit', org: 'Notre Dame College', badge: 'Earth Science Olympiad', category: 'Science' },
   { icon: 'briefcase', award: 'Champion', event: '2nd Notre Dame Virtual Business Combat 2025', org: 'Notre Dame College', badge: 'Business', category: 'Science' },
   { icon: 'languages', award: '1st Place', event: '4th Viqarunnisa English Language Fiesta', org: 'Viqarunnisa Noon School & College', badge: 'Spell Bee', category: 'Writing' },
+  { icon: 'code', award: 'Runners Up', event: 'INIT 6.0 · NDITC', org: 'Notre Dame Information & Technology Club', badge: 'Web Design', category: 'Tech' },
+  { icon: 'code', award: '1st Runners Up', event: '2nd IAIT National IT Festival', org: 'Ideal Association of Informatics & Technology', badge: 'Web Development', category: 'Tech' },
   { icon: 'image', award: 'Runners Up', event: '3rd IAIT National IT Fest 2026', org: 'Ideal Association of Informatics & Technology', badge: 'Poster Design', category: 'Design' },
   { icon: 'camera', award: '1st Runners Up', event: '6th National English Language Carnival', org: 'Ideal School & College', badge: 'Photography', category: 'Design' },
   { icon: 'feather', award: 'Runner Up', event: '9th Notre Dame National Earth & Space Summit', org: 'Notre Dame College', badge: 'Sci-Fi Story Writing', category: 'Writing' },
