@@ -34,22 +34,18 @@ function getLastModified() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function renderImage(image) {
+function renderImage(loc) {
   return [
     '    <image:image>',
-    `      <image:loc>${escapeXml(image.loc)}</image:loc>`,
-    `      <image:title>${escapeXml(image.title)}</image:title>`,
+    `      <image:loc>${escapeXml(loc)}</image:loc>`,
     '    </image:image>',
   ].join('\n');
 }
 
 function buildSitemap() {
   const images = [
-    { loc: `${SITE_URL}/og-image.png`, title: 'Saqin Noor · Frontend & WebGL' },
-    ...PHOTOGRAPHS.map((photo) => ({
-      loc: `${SITE_URL}${photo.full}`,
-      title: photo.title,
-    })),
+    `${SITE_URL}/og-image.png`,
+    ...PHOTOGRAPHS.map((photo) => `${SITE_URL}${photo.full}`),
   ];
 
   return [
