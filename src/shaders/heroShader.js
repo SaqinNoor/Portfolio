@@ -288,7 +288,10 @@ export function createHeroShader(container, { onModeReady } = {}) {
     }
   }
 
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   function onPointerMove(e) {
+    if (!canHover || (e.pointerType && e.pointerType !== 'mouse')) return;
     const rect = container.getBoundingClientRect();
     const x = (e.clientX - rect.left) / Math.max(rect.width, 1);
     const y = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
@@ -319,8 +322,10 @@ export function createHeroShader(container, { onModeReady } = {}) {
   );
   io.observe(container);
 
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  if (canHover) {
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Render initial frame immediately

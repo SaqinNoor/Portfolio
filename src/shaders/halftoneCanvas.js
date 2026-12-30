@@ -8,12 +8,14 @@ export function initSignalStrip(canvas) {
   if (!ctx) return null;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let width = 0;
   let height = 0;
   let dpr = 1;
   let rafId = null;
   let isVisible = true;
   let pointerX = 0.5;
+  let pointerActive = false;
   let time = 0;
 
   function resize() {
@@ -41,7 +43,7 @@ export function initSignalStrip(canvas) {
         const wave =
           Math.sin(nx * 14.0 - t * 1.4 + ny * 2.2) * 0.5 +
           Math.cos(nx * 6.5 + t * 0.8 - ny * 1.4) * 0.5;
-        const focus = Math.exp(-Math.pow((nx - pointerX) * 5.2, 2));
+        const focus = canHover && pointerActive ? Math.exp(-Math.pow((nx - pointerX) * 5.2, 2)) : 0;
         const envelope = Math.sin(ny * Math.PI);
         const amp = Math.max(0, Math.min(1, (wave * 0.5 + 0.5) * 0.65 * envelope + focus * 0.55 * envelope));
         if (amp < 0.08) continue;
@@ -67,8 +69,14 @@ export function initSignalStrip(canvas) {
   }
 
   function onMove(e) {
+    if (!canHover || (e.pointerType && e.pointerType !== 'mouse')) return;
     const rect = canvas.getBoundingClientRect();
     pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
+    pointerActive = true;
+  }
+
+  function onLeave() {
+    pointerActive = false;
   }
 
   const ro = new ResizeObserver(resize);
@@ -80,7 +88,10 @@ export function initSignalStrip(canvas) {
     { threshold: 0.01 }
   );
   io.observe(canvas);
-  window.addEventListener('pointermove', onMove, { passive: true });
+  if (canHover) {
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave, { passive: true });
+  }
 
   resize();
   if (!prefersReduced) {
@@ -92,5 +103,6 @@ export function initSignalStrip(canvas) {
     ro.disconnect();
     io.disconnect();
     window.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerleave', onLeave);
   };
 }
