@@ -159,7 +159,7 @@ function renderStaticSections() {
   const socialEl = document.getElementById('social-links');
   if (socialEl) {
     socialEl.innerHTML = PROFILE.socials.map(
-      (s) => `<a href="${s.href}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">${s.label}</a>`
+      (s) => `<a href="${s.href}" target="_blank" rel="me noopener noreferrer" class="btn btn--ghost btn--compact">${s.label}</a>`
     ).join('');
   }
 }

@@ -8,10 +8,10 @@ export const PROFILE = {
   email: 'contact@saqin.is-a.dev',
   githubUser: 'SaqinNoor',
   socials: [
-    { label: 'GitHub', href: 'https://saqinnoor.dpdns.org/github' },
-    { label: 'Instagram', href: 'https://saqinnoor.dpdns.org/instagram' },
-    { label: 'Facebook', href: 'https://saqinnoor.dpdns.org/facebook' },
-    { label: 'X', href: 'https://saqinnoor.dpdns.org/x' },
+    { label: 'GitHub', href: 'https://github.com/SaqinNoor' },
+    { label: 'Instagram', href: 'https://www.instagram.com/saqin_noor/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/saqin.noor' },
+    { label: 'X', href: 'https://x.com/SaqinNoor' },
   ],
 };
 
