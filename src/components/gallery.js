@@ -8,13 +8,37 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeIndex = 0;
   let isAnimating = false;
+  let stepToken = 0;
+  const loadedFull = new Set();
+
+  function preloadFull(idx) {
+    const wrapped = (idx + PHOTOGRAPHS.length) % PHOTOGRAPHS.length;
+    const src = PHOTOGRAPHS[wrapped].full;
+    if (loadedFull.has(src)) return Promise.resolve(src);
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        if (img.decode) {
+          img.decode().catch(() => {}).finally(() => {
+            loadedFull.add(src);
+            resolve(src);
+          });
+        } else {
+          loadedFull.add(src);
+          resolve(src);
+        }
+      };
+      img.onerror = () => resolve(src);
+      img.src = src;
+    });
+  }
 
   gridEl.innerHTML = PHOTOGRAPHS.map(
     (p, idx) => `
     <button type="button" class="lens-card" data-idx="${idx}" aria-label="Open photograph fullscreen: ${p.title}">
       <div class="lens-frame" style="aspect-ratio: ${p.ratio};">
         <canvas class="lens-canvas" aria-hidden="true"></canvas>
-        <img class="lens-img-color" src="${p.thumb}" alt="${p.title} — shot on Sony DSC-W110" loading="eager" decoding="async" />
+        <img class="lens-img-color" src="${p.thumb}" alt="${p.title} — Dhaka photography" loading="eager" decoding="async" />
         <div class="lens-scanline" aria-hidden="true"></div>
         <div class="lens-caption">
           <span>${p.title}</span>
@@ -45,7 +69,7 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
     card.addEventListener('click', () => openLightbox(Number(card.dataset.idx)));
   });
 
-  // Fullscreen Optical Lightbox with smooth shared-element FLIP zoom
+  // Fullscreen Optical Lightbox with airtight mobile portrait sizing & zero-flash transitions
   const lbMediaWrap = lightboxEl?.querySelector('#lb-media-wrap');
   const lbTitle = lightboxEl?.querySelector('#lb-title');
   const lbCounter = lightboxEl?.querySelector('#lb-counter');
@@ -56,24 +80,30 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
 
   function updateMeta(idx) {
     const item = PHOTOGRAPHS[idx];
-    if (lbTitle) lbTitle.textContent = `${item.title} · Sony DSC-W110`;
+    if (lbTitle) lbTitle.textContent = `${item.title} · Optical Archive`;
     if (lbCounter) lbCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(PHOTOGRAPHS.length).padStart(2, '0')}`;
   }
 
   function computeFittedRect(ratio) {
-    const padX = Math.max(24, window.innerWidth * 0.04);
-    const stageTop = 58;
-    const stageBottom = 66;
-    const maxW = Math.min(window.innerWidth - padX * 2, 1200);
-    const maxH = Math.max(240, window.innerHeight - stageTop - stageBottom - 48);
-    let w = maxW;
+    const stageEl = lightboxEl?.querySelector('.lightbox-stage');
+    const stageRect = stageEl?.getBoundingClientRect();
+    const topBarH = lightboxEl?.querySelector('.lightbox-top')?.getBoundingClientRect().height || 52;
+    const botBarH = lightboxEl?.querySelector('.lightbox-bottom')?.getBoundingClientRect().height || 52;
+
+    const padX = Math.max(20, window.innerWidth * 0.04);
+    const padY = Math.max(12, Math.min(24, window.innerHeight * 0.022));
+
+    const availW = Math.max(160, (stageRect?.width || window.innerWidth) - padX * 2);
+    const availH = Math.max(160, (stageRect?.height || (window.innerHeight - topBarH - botBarH)) - padY * 2);
+
+    let w = availW;
     let h = w / ratio;
-    if (h > maxH) {
-      h = maxH;
+    if (h > availH) {
+      h = availH;
       w = h * ratio;
     }
-    const left = (window.innerWidth - w) / 2;
-    const top = stageTop + (window.innerHeight - stageTop - stageBottom - h) / 2;
+    const left = (stageRect?.left || 0) + ((stageRect?.width || window.innerWidth) - w) / 2;
+    const top = (stageRect?.top || topBarH) + ((stageRect?.height || (window.innerHeight - topBarH - botBarH)) - h) / 2;
     return { left, top, width: w, height: h };
   }
 
@@ -93,6 +123,7 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
   function openLightbox(idx) {
     if (!lightboxEl || !lbImg || !lbMediaWrap || isAnimating) return;
     isAnimating = true;
+    stepToken++;
     activeIndex = (idx + PHOTOGRAPHS.length) % PHOTOGRAPHS.length;
     const item = PHOTOGRAPHS[activeIndex];
     const sourceCard = cards[activeIndex];
@@ -100,37 +131,39 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
 
     updateMeta(activeIndex);
     lbImg.alt = item.title;
-    lbImg.src = item.full;
+    lbImg.src = loadedFull.has(item.full) ? item.full : item.thumb;
     document.body.style.overflow = 'hidden';
     onLockScroll?.(true);
+
+    // Warm up current, next, and previous full-res images
+    preloadFull(activeIndex).then(() => {
+      if (activeIndex === idx && lbImg.src !== item.full) {
+        lbImg.src = item.full;
+      }
+    });
+    preloadFull(activeIndex + 1);
+    preloadFull(activeIndex - 1);
 
     if (prefersReduced) {
       lightboxEl.classList.add('is-open');
       gsap.set(lightboxEl, { autoAlpha: 1 });
-      gsap.set(lbMediaWrap, { opacity: 1, scale: 1 });
+      gsap.set(lbMediaWrap, { opacity: 1, scale: 1, x: 0 });
       isAnimating = false;
       lbClose?.focus();
       return;
     }
 
-    const toRect = computeFittedRect(item.ratio);
-    const clone = createClone(item.thumb, fromRect);
-
-    // Upgrade clone to full-res optical image once loaded mid-flight
-    const preload = new Image();
-    preload.onload = () => {
-      if (clone.isConnected) clone.src = item.full;
-    };
-    preload.src = item.full;
-
     lightboxEl.classList.add('is-open');
     gsap.set(lightboxEl, { opacity: 0 });
-    gsap.set(lbMediaWrap, { opacity: 0, scale: 0.985 });
+    gsap.set(lbMediaWrap, { opacity: 0, scale: 0.985, x: 0 });
+
+    const toRect = computeFittedRect(item.ratio);
+    const clone = createClone(loadedFull.has(item.full) ? item.full : item.thumb, fromRect);
     sourceCard.style.visibility = 'hidden';
 
     const tl = gsap.timeline({
       onComplete: () => {
-        gsap.set(lbMediaWrap, { opacity: 1, scale: 1 });
+        gsap.set(lbMediaWrap, { opacity: 1, scale: 1, x: 0 });
         clone.remove();
         sourceCard.style.visibility = '';
         isAnimating = false;
@@ -170,13 +203,14 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
   function closeLightbox() {
     if (!lightboxEl || !lbImg || !lbMediaWrap || isAnimating || !lightboxEl.classList.contains('is-open')) return;
     isAnimating = true;
+    stepToken++;
 
     const item = PHOTOGRAPHS[activeIndex];
     const sourceCard = cards[activeIndex];
     const toRect = sourceCard?.querySelector('.lens-frame')?.getBoundingClientRect();
-    const fromRect = lbMediaWrap.getBoundingClientRect();
+    const fromRect = lbImg.getBoundingClientRect();
 
-    if (prefersReduced || !toRect || toRect.bottom < 0 || toRect.top > window.innerHeight) {
+    if (prefersReduced || !toRect || toRect.bottom < 0 || toRect.top > window.innerHeight || fromRect.width === 0) {
       gsap.to(lightboxEl, {
         opacity: 0,
         duration: 0.22,
@@ -192,7 +226,7 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
       return;
     }
 
-    const clone = createClone(item.full, fromRect);
+    const clone = createClone(lbImg.currentSrc || item.thumb, fromRect);
     gsap.set(lbMediaWrap, { opacity: 0 });
     sourceCard.style.visibility = 'hidden';
 
@@ -230,30 +264,63 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
 
   function stepPhoto(delta) {
     if (!lightboxEl || !lbImg || !lbMediaWrap || isAnimating) return;
+    const token = ++stepToken;
     const nextIdx = (activeIndex + delta + PHOTOGRAPHS.length) % PHOTOGRAPHS.length;
     activeIndex = nextIdx;
     const item = PHOTOGRAPHS[activeIndex];
 
+    // Prefetch the next neighbor in the direction of travel
+    preloadFull(activeIndex + delta);
+
     if (prefersReduced) {
       updateMeta(activeIndex);
       lbImg.alt = item.title;
-      lbImg.src = item.full;
+      lbImg.src = loadedFull.has(item.full) ? item.full : item.thumb;
+      preloadFull(activeIndex).then(() => {
+        if (token === stepToken) lbImg.src = item.full;
+      });
       return;
     }
 
     isAnimating = true;
+    const fullReady = preloadFull(activeIndex);
+
     gsap.to(lbMediaWrap, {
       opacity: 0,
-      x: delta > 0 ? -22 : 22,
+      x: delta > 0 ? -24 : 24,
       duration: 0.22,
       ease: 'power3.inOut',
-      onComplete: () => {
+      onComplete: async () => {
+        if (token !== stepToken) {
+          isAnimating = false;
+          return;
+        }
         updateMeta(activeIndex);
         lbImg.alt = item.title;
-        lbImg.src = item.full;
+
+        // Swap immediately to already-loaded full image, OR instant cached thumb (NEVER the old image!)
+        if (loadedFull.has(item.full)) {
+          lbImg.src = item.full;
+        } else {
+          lbImg.src = item.thumb;
+          // Upgrade seamlessly once full-res finishes decoding
+          fullReady.then(() => {
+            if (token === stepToken) lbImg.src = item.full;
+          });
+        }
+
+        // Wait one frame for the new image bitmap to commit before fading back in
+        if (lbImg.decode) {
+          await lbImg.decode().catch(() => {});
+        }
+        if (token !== stepToken) {
+          isAnimating = false;
+          return;
+        }
+
         gsap.fromTo(
           lbMediaWrap,
-          { opacity: 0, x: delta > 0 ? 22 : -22 },
+          { opacity: 0, x: delta > 0 ? 24 : -24 },
           {
             opacity: 1,
             x: 0,

@@ -94,21 +94,6 @@ export const DEV_RECOGNITIONS = [
 
 export const LEADERSHIP = [
   {
-    org: 'IAIT',
-    subtitle: 'Ideal Association of Informatics & Technology',
-    tag: '8th Executive Committee',
-    roles: [
-      {
-        period: '2026 — 2027',
-        title: 'Vice President of Digital Media & Graphics',
-        committee: 'Current',
-        current: true,
-      },
-    ],
-    note: 'Leading the Digital Media & Graphics department — directing social media visuals, event identity systems, graphics production, and mentoring members in design.',
-    badges: [],
-  },
-  {
     org: 'Bangladesh Scouts',
     subtitle: 'Ideal School & College Unit',
     tag: '200+ Scouts',
@@ -177,7 +162,22 @@ export const LEADERSHIP = [
         current: false,
       },
     ],
-    note: 'Represented Ideal School & College as Campus Ambassador for the 22nd JLRC (Josephite Language and Readers Club) National Language Fiesta 2026.',
+    note: 'Represented Ideal School & College as Campus Ambassador for the 22nd JLRC National Language Fiesta 2026.',
+    badges: [],
+  },
+  {
+    org: 'Ideal Association of Informatics & Technology',
+    subtitle: 'Ideal School & College',
+    tag: '8th Executive Committee',
+    roles: [
+      {
+        period: '2026 — 2027',
+        title: 'Vice President of Digital Media & Graphics',
+        committee: 'Current',
+        current: true,
+      },
+    ],
+    note: 'Leading the Digital Media & Graphics department — directing social media visuals, event identity systems, graphics production, and mentoring members in design.',
     badges: [],
   },
 ];
@@ -218,15 +218,24 @@ export const SKILLS_LIST = [
 ];
 
 export const PHOTOGRAPHS = [
-  { id: 1, thumb: '/Photographs/1_thumb.webp', full: '/Photographs/1.webp', ratio: 1.78, title: 'Night Transit', meta: '01 · 16:9' },
-  { id: 4, thumb: '/Photographs/4_thumb.webp', full: '/Photographs/4.webp', ratio: 1.78, title: 'Metro Corridors', meta: '02 · 16:9' },
-  { id: 8, thumb: '/Photographs/8_thumb.webp', full: '/Photographs/8.webp', ratio: 0.56, title: 'Flight Path Over Minaret', meta: '03 · 9:16' },
-  { id: 9, thumb: '/Photographs/9_thumb.webp', full: '/Photographs/9.webp', ratio: 1.78, title: 'Signal Tower at Dusk', meta: '04 · 16:9' },
-  { id: 2, thumb: '/Photographs/2_thumb.webp', full: '/Photographs/2.webp', ratio: 0.56, title: 'Brick Courtyard', meta: '05 · 9:16' },
-  { id: 5, thumb: '/Photographs/5_thumb.webp', full: '/Photographs/5.webp', ratio: 1.78, title: 'Through the Rickshaw Frame', meta: '06 · 16:9' },
-  { id: 10, thumb: '/Photographs/10_thumb.webp', full: '/Photographs/10.webp', ratio: 0.56, title: 'Concrete Arch', meta: '07 · 9:16' },
-  { id: 7, thumb: '/Photographs/7_thumb.webp', full: '/Photographs/7.webp', ratio: 1.78, title: 'Monsoon Street', meta: '08 · 16:9' },
-  { id: 6, thumb: '/Photographs/6_thumb.webp', full: '/Photographs/6.webp', ratio: 0.75, title: 'Khilgaon — Jatrabari', meta: '09 · 3:4' },
-  { id: 11, thumb: '/Photographs/11_thumb.webp', full: '/Photographs/11.webp', ratio: 0.56, title: 'Sylvan Sanctuary', meta: '10 · 9:16' },
-  { id: 3, thumb: '/Photographs/3_thumb.webp', full: '/Photographs/3.webp', ratio: 0.75, title: 'Afternoon Shade', meta: '11 · 3:4' },
+  { id: 12, thumb: '/Photographs/12_thumb.webp', full: '/Photographs/12.webp', ratio: 1.78, title: 'Molten Arches', meta: '01 · 16:9' },
+  { id: 13, thumb: '/Photographs/13_thumb.webp', full: '/Photographs/13.webp', ratio: 1.78, title: 'Phosphor Shoreline', meta: '02 · 16:9' },
+  { id: 8,  thumb: '/Photographs/8_thumb.webp',  full: '/Photographs/8.webp',  ratio: 0.56, title: 'Ascent Above the Spire', meta: '03 · 9:16' },
+  { id: 15, thumb: '/Photographs/15_thumb.webp', full: '/Photographs/15.webp', ratio: 0.75, title: 'Steel Horizon', meta: '04 · 3:4' },
+  { id: 9,  thumb: '/Photographs/9_thumb.webp',  full: '/Photographs/9.webp',  ratio: 1.78, title: 'Signal at Last Light', meta: '05 · 16:9' },
+  { id: 17, thumb: '/Photographs/17_thumb.webp', full: '/Photographs/17.webp', ratio: 0.56, title: 'Geometry of Quiet', meta: '06 · 9:16' },
+  { id: 10, thumb: '/Photographs/10_thumb.webp', full: '/Photographs/10.webp', ratio: 0.56, title: 'Parabolic Silence', meta: '07 · 9:16' },
+  { id: 20, thumb: '/Photographs/20_thumb.webp', full: '/Photographs/20.webp', ratio: 1.33, title: 'Cathedral of Roots', meta: '08 · 4:3' },
+  { id: 1,  thumb: '/Photographs/1_thumb.webp',  full: '/Photographs/1.webp',  ratio: 1.78, title: 'Sodium Drift', meta: '09 · 16:9' },
+  { id: 16, thumb: '/Photographs/16_thumb.webp', full: '/Photographs/16.webp', ratio: 0.75, title: 'Glass Canal', meta: '10 · 3:4' },
+  { id: 4,  thumb: '/Photographs/4_thumb.webp',  full: '/Photographs/4.webp',  ratio: 1.78, title: 'Concrete Cadence', meta: '11 · 16:9' },
+  { id: 7,  thumb: '/Photographs/7_thumb.webp',  full: '/Photographs/7.webp',  ratio: 1.78, title: 'Monsoon Passage', meta: '12 · 16:9' },
+  { id: 5,  thumb: '/Photographs/5_thumb.webp',  full: '/Photographs/5.webp',  ratio: 1.78, title: 'Iron Meridian', meta: '13 · 16:9' },
+  { id: 2,  thumb: '/Photographs/2_thumb.webp',  full: '/Photographs/2.webp',  ratio: 0.56, title: 'Ochre Threshold', meta: '14 · 9:16' },
+  { id: 14, thumb: '/Photographs/14_thumb.webp', full: '/Photographs/14.webp', ratio: 0.56, title: 'Parallel Strides', meta: '15 · 9:16' },
+  { id: 6,  thumb: '/Photographs/6_thumb.webp',  full: '/Photographs/6.webp',  ratio: 0.75, title: 'Wayfinding East', meta: '16 · 3:4' },
+  { id: 11, thumb: '/Photographs/11_thumb.webp', full: '/Photographs/11.webp', ratio: 0.56, title: 'Sylvan Stillness', meta: '17 · 9:16' },
+  { id: 3,  thumb: '/Photographs/3_thumb.webp',  full: '/Photographs/3.webp',  ratio: 0.75, title: 'Amber Masonry', meta: '18 · 3:4' },
+  { id: 19, thumb: '/Photographs/19_thumb.webp', full: '/Photographs/19.webp', ratio: 0.75, title: 'Three Sentinels', meta: '19 · 3:4' },
+  { id: 18, thumb: '/Photographs/18_thumb.webp', full: '/Photographs/18.webp', ratio: 1.33, title: 'Substation Alley', meta: '20 · 4:3' },
 ];
