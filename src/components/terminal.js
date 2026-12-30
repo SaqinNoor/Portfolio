@@ -37,7 +37,7 @@ export function initTerminal(outputEl, inputEl, suggestionsEl) {
       appendKV('clear', 'Reset output buffer');
     },
     about: () => {
-      appendLine(`${esc(PROFILE.name)} — ${esc(PROFILE.batch)}`);
+      appendLine(`${esc(PROFILE.name)} · ${esc(PROFILE.batch)}`);
       appendLine(`Student at ${esc(PROFILE.school)}, ${esc(PROFILE.location)}.`, 'term-line--dim');
       appendLine('Building precision front-end interfaces, WebGL graphics, and interactive tools.');
     },
@@ -61,7 +61,7 @@ export function initTerminal(outputEl, inputEl, suggestionsEl) {
     awards: () => {
       const champions = HONORS.filter((h) => /champion|1st place/i.test(h.award)).length;
       appendLine(`${champions} first-place finishes across ${HONORS.length} listed national honors.`);
-      HONORS.slice(0, 5).forEach((h) => appendKV(h.award, `${esc(h.badge)} — ${esc(h.event)}`));
+      HONORS.slice(0, 5).forEach((h) => appendKV(h.award, `${esc(h.badge)} · ${esc(h.event)}`));
       appendLine('Scroll to Honors ledger for the full filterable archive.', 'term-line--dim');
     },
     contact: () => {

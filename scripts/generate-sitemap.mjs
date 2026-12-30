@@ -17,7 +17,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
     <image:image>
       <image:loc>${SITE_URL}/og-image.png</image:loc>
-      <image:title>Saqin Noor — Frontend &amp; WebGL</image:title>
+      <image:title>Saqin Noor · Frontend &amp; WebGL</image:title>
     </image:image>
   </url>
 </urlset>`;

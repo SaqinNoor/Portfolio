@@ -76,7 +76,7 @@ export function initRadarChart(svg, barsContainer) {
       class: 'radar-node',
       tabindex: 0,
       role: 'button',
-      'aria-label': `${d.label}: ${d.value}% — ${d.sub}`,
+      'aria-label': `${d.label}: ${d.value}% (${d.sub})`,
     });
     svg.appendChild(dot);
     dots.set(d.key, dot);

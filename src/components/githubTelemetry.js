@@ -171,10 +171,10 @@ export function initGithubTelemetry(section) {
       const s = data.stats || {};
       if (kpiEl) {
         kpiEl.innerHTML = `
-          <div class="gh-kpi"><span class="gh-kpi-label">Repositories</span><span class="gh-kpi-val">${s.totalRepos ?? '—'}</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Total stars</span><span class="gh-kpi-val">${s.totalStars ?? '—'}</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Total forks</span><span class="gh-kpi-val">${s.totalForks ?? '—'}</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Languages</span><span class="gh-kpi-val">${s.languageCount ?? '—'}</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Repositories</span><span class="gh-kpi-val">${s.totalRepos ?? '--'}</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total stars</span><span class="gh-kpi-val">${s.totalStars ?? '--'}</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total forks</span><span class="gh-kpi-val">${s.totalForks ?? '--'}</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Languages</span><span class="gh-kpi-val">${s.languageCount ?? '--'}</span></div>
         `;
       }
 
@@ -240,10 +240,10 @@ export function initGithubTelemetry(section) {
       buildMatrix(matrixEl, []);
       if (kpiEl) {
         kpiEl.innerHTML = `
-          <div class="gh-kpi"><span class="gh-kpi-label">Repositories</span><span class="gh-kpi-val">—</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Total stars</span><span class="gh-kpi-val">—</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Total forks</span><span class="gh-kpi-val">—</span></div>
-          <div class="gh-kpi"><span class="gh-kpi-label">Languages</span><span class="gh-kpi-val">—</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Repositories</span><span class="gh-kpi-val">--</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total stars</span><span class="gh-kpi-val">--</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Total forks</span><span class="gh-kpi-val">--</span></div>
+          <div class="gh-kpi"><span class="gh-kpi-label">Languages</span><span class="gh-kpi-val">--</span></div>
         `;
       }
       if (feedEl) {
@@ -255,8 +255,8 @@ export function initGithubTelemetry(section) {
         `;
         feedEl.querySelector('#gh-retry-btn')?.addEventListener('click', load);
       }
-      if (langsEl) langsEl.innerHTML = '<div class="gh-state">Offline — retry below</div>';
-      if (reposEl) reposEl.innerHTML = '<div class="gh-state">Offline — retry below</div>';
+      if (langsEl) langsEl.innerHTML = '<div class="gh-state">Offline, retry below</div>';
+      if (reposEl) reposEl.innerHTML = '<div class="gh-state">Offline, retry below</div>';
     }
   }
 

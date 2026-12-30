@@ -43,7 +43,7 @@ export function initGallery(gridEl, lightboxEl, { onLockScroll } = {}) {
     btn.innerHTML = `
       <div class="lens-frame" style="aspect-ratio: ${p.ratio};">
         <canvas class="lens-canvas" aria-hidden="true"></canvas>
-        <img class="lens-img-color" src="${p.thumb}" alt="${p.title} — Dhaka photography" loading="eager" decoding="async" />
+        <img class="lens-img-color" src="${p.thumb}" alt="${p.title}, Dhaka photography" loading="eager" decoding="async" />
         <div class="lens-scanline" aria-hidden="true"></div>
         <div class="lens-caption">
           <span>${p.title}</span>

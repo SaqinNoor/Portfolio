@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Saqin Noor',
   handle: 'saqin.is-a.dev',
-  batch: 'ISC—27',
+  batch: 'ISC-27',
   school: 'Ideal School & College',
   location: 'Dhaka, Bangladesh',
   coords: '23.7465° N, 90.4152° E',
@@ -99,13 +99,13 @@ export const LEADERSHIP = [
     tag: '200+ Scouts',
     roles: [
       {
-        period: '2023 — 2025',
+        period: '2023–2025',
         title: 'Asst. Patrol Leader',
         committee: null,
         current: false,
       },
       {
-        period: '2025 — 2027',
+        period: '2025–2027',
         title: 'Senior Patrol Leader',
         committee: 'Current',
         current: true,
@@ -120,13 +120,13 @@ export const LEADERSHIP = [
     tag: 'Core Committee',
     roles: [
       {
-        period: '2024 — 2026',
+        period: '2024–2026',
         title: 'Asst. Sub Team Leader',
         committee: 'Executive Committee',
         current: false,
       },
       {
-        period: '2026 — 2027',
+        period: '2026–2027',
         title: 'Deputy Leader',
         committee: 'Core Committee',
         current: true,
@@ -171,13 +171,13 @@ export const LEADERSHIP = [
     tag: '8th Executive Committee',
     roles: [
       {
-        period: '2026 — 2027',
+        period: '2026–2027',
         title: 'Vice President of Digital Media & Graphics',
         committee: 'Current',
         current: true,
       },
     ],
-    note: 'Leading the Digital Media & Graphics department — directing social media visuals, event identity systems, graphics production, and mentoring members in design.',
+    note: 'Leading the Digital Media & Graphics department: directing social media visuals, event identity systems, graphics production, and mentoring members in design.',
     badges: [],
   },
 ];
@@ -197,7 +197,7 @@ export const HONORS = [
   { icon: 'camera', award: '1st Runners Up', event: '6th National English Language Carnival', org: 'Ideal School & College', badge: 'Photography', category: 'Design' },
   { icon: 'feather', award: 'Runner Up', event: '9th Notre Dame National Earth & Space Summit', org: 'Notre Dame College', badge: 'Sci-Fi Story Writing', category: 'Writing' },
   { icon: 'message-square', award: '2nd Runner Up', event: '9th Notre Dame National English Carnival', org: 'Notre Dame College', badge: 'Review Submission', category: 'Writing' },
-  { icon: 'landmark', award: 'Special Mention 1', event: 'Scholastica Model United Nations IX', org: 'Delegate of Oman — GA6 (Legal)', badge: 'MUN', category: 'Writing' },
+  { icon: 'landmark', award: 'Special Mention 1', event: 'Scholastica Model United Nations IX', org: 'Delegate of Oman, GA6 (Legal)', badge: 'MUN', category: 'Writing' },
 ];
 
 export const RADAR_DATA = [
